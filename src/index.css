@@ -1,0 +1,651 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-oled: #000000;
+  --color-obsidian: #08080a;
+  --color-carbon: #0e0e11;
+  --color-graphite: #16161b;
+  --color-silver-bright: #f4f4f5;
+  --color-silver-mid: #a1a1aa;
+  --color-silver-dim: #71717a;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e4e4e7;
+    outline-offset: 2px;
+  }
+}
+
+/* Signature 21st.dev OLED Black & Brushed Silver utilities */
+.silver-text {
+  background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 52%, #71717a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.silver-text-subtle {
+  background: linear-gradient(135deg, #fafafa 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.oled-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.042) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.oled-spotlight-top {
+  background: radial-gradient(
+    ellipse 70% 48% at 50% 0%,
+    rgba(228, 228, 231, 0.14) 0%,
+    rgba(161, 161, 170, 0.05) 38%,
+    rgba(0, 0, 0, 0) 72%
+  );
+}
+
+.hairline-card {
+  background: linear-gradient(180deg, rgba(20, 20, 24, 0.88) 0%, rgba(8, 8, 10, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Shimmer beam for primary silver CTA */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.cta-shimmer:hover::after {
+  animation: shimmerSweep 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Border beam sweep used on active spotlight cards */
+@keyframes borderBeamSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.border-beam-ring {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.border-beam-ring::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 300deg,
+    rgba(244, 244, 245, 0.65) 338deg,
+    rgba(255, 255, 255, 0.95) 352deg,
+    transparent 360deg
+  );
+  animation: borderBeamSpin 7s linear infinite;
+  pointer-events: none;
+}
+
+/* Subtle float animation for architectural frame callouts */
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.float-slow {
+  animation: subtleFloat 6s ease-in-out infinite;
+}
+
+.float-slower {
+  animation: subtleFloat 8s ease-in-out infinite reverse;
+}
+
+/* Staggered reveal on mount & intersection */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal-up {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Infinite brushed silver marquee ribbon */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Soft horizontal silver scan line */
+@keyframes scanBeam {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.silver-scan-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.silver-scan-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 244, 245, 0.55) 50%,
+    transparent 100%
+  );
+  animation: scanBeam 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Ambient pulsing silver halo */
+@keyframes haloPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.halo-pulse {
+  animation: haloPulse 6.5s ease-in-out infinite;
+}
+
+/* Subtle interactive tab view switch entrance */
+@keyframes tabEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.tab-enter {
+  animation: tabEnter 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Bento card micro-animations */
+@keyframes blinkCursor {
+  0%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.typing-cursor {
+  animation: blinkCursor 0.9s steps(2, start) infinite;
+}
+
+@keyframes dotBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+
+.ai-dot {
+  animation: dotBounce 1.1s ease-in-out infinite;
+}
+
+@keyframes barWave {
+  0%, 100% { transform: scaleY(0.72); }
+  50% { transform: scaleY(1); }
+}
+
+.bar-wave {
+  transform-origin: bottom center;
+  animation: barWave 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes popCheck {
+  0% { transform: scale(0.5); opacity: 0; }
+  65% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.pop-check {
+  animation: popCheck 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sheenGlide {
+  0% { transform: translateX(-140%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+.cert-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  animation: sheenGlide 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes roadmapProgress {
+  0% { transform: translateX(-60%); }
+  100% { transform: translateX(220%); }
+}
+
+.roadmap-bar {
+  animation: roadmapProgress 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Semantic green indicators for live SQL results, ZIP steps, and security ticks */
+.status-green {
+  color: #34d399;
+}
+
+.status-dot-green {
+  background-color: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+}
+
+.status-row-green {
+  background-color: rgba(52, 211, 153, 0.08);
+}
+
+html.day-theme .status-green {
+  color: #047857 !important;
+}
+
+html.day-theme .status-dot-green {
+  background-color: #059669 !important;
+  box-shadow: 0 0 8px rgba(5, 150, 105, 0.45);
+}
+
+html.day-theme .status-row-green {
+  background-color: rgba(5, 150, 105, 0.09) !important;
+}
+
+/* Smooth global theme transition */
+html,
+body,
+header,
+section,
+footer,
+nav {
+  transition: background-color 420ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms ease, border-color 300ms ease;
+}
+
+.brand-asset {
+  transition: filter 360ms ease, opacity 240ms ease;
+}
+
+/* =====================================================================
+   WARM ARCHITECTURAL PAPER DAY THEME (matches mbani-academy.pages.dev)
+   ===================================================================== */
+html.day-theme,
+html.day-theme body {
+  background-color: #ece9e0 !important;
+  color: #18181b !important;
+}
+
+html.day-theme .brand-asset {
+  filter: brightness(0) opacity(0.92);
+}
+
+html.day-theme .silver-text,
+html.day-theme .silver-text-subtle {
+  background: linear-gradient(180deg, #09090b 0%, #27272a 65%, #52525b 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+html.day-theme .oled-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.06) 1px, transparent 1px) !important;
+}
+
+html.day-theme .oled-spotlight-top {
+  background: radial-gradient(
+    ellipse 70% 48% at 50% 0%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(232, 227, 214, 0.35) 45%,
+    rgba(236, 233, 224, 0) 74%
+  ) !important;
+}
+
+html.day-theme .border-beam-ring::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 295deg,
+    rgba(24, 24, 27, 0.25) 336deg,
+    rgba(24, 24, 27, 0.55) 352deg,
+    transparent 360deg
+  ) !important;
+}
+
+/* Backgrounds mapped cleanly to warm architectural paper surfaces */
+html.day-theme .bg-black,
+html.day-theme .bg-black\/95,
+html.day-theme .bg-black\/90,
+html.day-theme .bg-black\/85,
+html.day-theme .bg-black\/80,
+html.day-theme .bg-black\/75,
+html.day-theme .bg-black\/70,
+html.day-theme .bg-black\/60,
+html.day-theme .bg-black\/50,
+html.day-theme .bg-\[\#030304\],
+html.day-theme .bg-\[\#050507\] {
+  background-color: #ece9e0 !important;
+}
+
+html.day-theme header.bg-black\/80 {
+  background-color: rgba(236, 233, 224, 0.88) !important;
+}
+
+html.day-theme .bg-\[\#060608\],
+html.day-theme .bg-\[\#070709\],
+html.day-theme .bg-\[\#08080b\],
+html.day-theme .bg-\[\#09090b\],
+html.day-theme .bg-\[\#09090c\],
+html.day-theme .bg-\[\#09090d\],
+html.day-theme .bg-\[\#0a0a0d\],
+html.day-theme .bg-\[\#0a0a0e\],
+html.day-theme .bg-\[\#0c0c10\],
+html.day-theme .bg-\[\#101016\],
+html.day-theme .bg-zinc-950,
+html.day-theme .bg-zinc-950\/95,
+html.day-theme .bg-zinc-900,
+html.day-theme .bg-zinc-900\/90 {
+  background-color: #f6f4ee !important;
+}
+
+html.day-theme .bg-white\/\[0\.02\],
+html.day-theme .bg-white\/\[0\.03\],
+html.day-theme .bg-white\/\[0\.04\],
+html.day-theme .bg-white\/\[0\.05\],
+html.day-theme .bg-white\/\[0\.06\],
+html.day-theme .bg-white\/\[0\.07\],
+html.day-theme .bg-white\/\[0\.08\],
+html.day-theme .bg-white\/\[0\.1\],
+html.day-theme .bg-white\/\[0\.12\] {
+  background-color: rgba(24, 24, 27, 0.06) !important;
+}
+
+/* Primary silver CTA buttons invert to crisp obsidian in Day mode */
+html.day-theme .bg-zinc-100,
+html.day-theme .bg-zinc-100\/95 {
+  background-color: #18181b !important;
+  color: #faf8f4 !important;
+}
+
+html.day-theme .bg-zinc-100:hover {
+  background-color: #09090b !important;
+}
+
+html.day-theme .bg-zinc-100.text-black,
+html.day-theme .bg-zinc-100\/95.text-black {
+  color: #faf8f4 !important;
+}
+
+html.day-theme .bg-zinc-200 {
+  background-color: #27272a !important;
+}
+
+/* Borders mapped to subtle ink hairlines */
+html.day-theme [class*="border-white/"],
+html.day-theme [class*="border-zinc-400/"] {
+  border-color: rgba(24, 24, 27, 0.14) !important;
+}
+
+html.day-theme [class*="divide-white/"] > :not(:first-child) {
+  border-color: rgba(24, 24, 27, 0.09) !important;
+}
+
+/* Typography ink contrast */
+html.day-theme .text-white,
+html.day-theme .text-zinc-100,
+html.day-theme .text-zinc-200 {
+  color: #18181b !important;
+}
+
+html.day-theme .text-zinc-300 {
+  color: #3f3f46 !important;
+}
+
+html.day-theme .text-zinc-400 {
+  color: #52525b !important;
+}
+
+html.day-theme .text-zinc-500 {
+  color: #71717a !important;
+}
+
+html.day-theme .text-zinc-600 {
+  color: #8b867a !important;
+}
+
+/* Keep explicit dark mini-card in Theme preview accurate in Day mode */
+html.day-theme .theme-card-night {
+  background-color: #0a0a0d !important;
+  border-color: rgba(24, 24, 27, 0.25) !important;
+}
+html.day-theme .theme-card-night .night-label,
+html.day-theme .theme-card-night svg {
+  color: #f4f4f5 !important;
+}
+html.day-theme .theme-card-night .night-sub {
+  color: #a1a1aa !important;
+}
+
+html.day-theme .theme-card-day {
+  background-color: #f2efe9 !important;
+  border-color: rgba(24, 24, 27, 0.55) !important;
+}
+
+/* Keep Legacy Baseline badge dark over the archived dark screenshot even in Day mode */
+html.day-theme .legacy-badge {
+  background-color: rgba(10, 10, 13, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: #f4f4f5 !important;
+}
+
+/* Keep white button text inside inverted primary buttons in Day mode */
+html.day-theme button.bg-zinc-100,
+html.day-theme a.bg-zinc-100,
+html.day-theme button.bg-zinc-100 span,
+html.day-theme a.bg-zinc-100 span,
+html.day-theme button.bg-zinc-100 svg,
+html.day-theme a.bg-zinc-100 svg {
+  color: #faf8f4 !important;
+}
+
+html.day-theme .placeholder\:text-zinc-500::placeholder {
+  color: #71717a !important;
+}
+
+html.day-theme textarea.bg-black {
+  background-color: #faf8f4 !important;
+  color: #18181b !important;
+}
+
+html.day-theme .bg-gradient-to-br.from-\[\#0e0e12\] {
+  background: linear-gradient(135deg, #ffffff 0%, #f5f2ea 55%, #eae5d8 100%) !important;
+}
+
+html.day-theme .bg-gradient-to-t.from-black\/75 {
+  background: linear-gradient(to top, rgba(236, 233, 224, 0.72), transparent) !important;
+}
+
+html.day-theme .cert-sheen::after {
+  background: linear-gradient(90deg, transparent, rgba(24, 24, 27, 0.08), transparent) !important;
+}
+
+html.day-theme .hover\:text-white:hover,
+html.day-theme .hover\:text-zinc-100:hover {
+  color: #09090b !important;
+}
+
+html.day-theme .shadow-2xl,
+html.day-theme [class*="shadow-\[0_32px"] {
+  box-shadow: 0 24px 60px -24px rgba(24, 24, 27, 0.22) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-ring::before,
+  .float-slow,
+  .float-slower,
+  .cta-shimmer:hover::after,
+  .reveal-up,
+  .marquee-track,
+  .silver-scan-line::after,
+  .halo-pulse,
+  .tab-enter,
+  .typing-cursor,
+  .ai-dot,
+  .bar-wave,
+  .pop-check,
+  .cert-sheen::after,
+  .roadmap-bar {
+    animation: none !important;
+  }
+
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Crisp custom range thumb for before/after comparison scrubber */
+input[type="range"].compare-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+input[type="range"].compare-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  cursor: ew-resize;
+}
+input[type="range"].compare-range::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  cursor: ew-resize;
+}

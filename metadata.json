@@ -1,0 +1,6 @@
+{
+  "name": "Mbani Academy — Overhaul Showcase",
+  "description": "Official landing page showcasing the overhaul of Mbani Academy from legacy baseline to v3.18.4 enterprise learning studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
