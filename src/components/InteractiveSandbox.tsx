@@ -657,7 +657,7 @@ export function InteractiveSandbox() {
                               value={courseQuery}
                               onChange={(e) => setCourseQuery(e.target.value)}
                               placeholder="Filter lessons..."
-                              className="w-full rounded-lg border border-white/[0.12] bg-[#0a0a0e] py-1.5 pl-8 pr-3 text-xs text-zinc-100 placeholder:text-zinc-500 sm:w-52"
+                              className="w-full rounded-lg border border-white/[0.12] bg-[#0a0a0e] py-1.5 pl-8 pr-3 text-base text-zinc-100 placeholder:text-xs placeholder:text-zinc-500 sm:w-52 sm:text-xs"
                             />
                           </label>
                         </div>
@@ -766,7 +766,7 @@ export function InteractiveSandbox() {
                               rows={8}
                               spellCheck={false}
                               aria-label="Interactive SQL query editor"
-                              className="w-full resize-none bg-black px-3.5 py-3 font-mono text-xs leading-relaxed text-zinc-200 focus:outline-none"
+                              className="w-full resize-none bg-black px-3.5 py-3 font-mono text-base leading-relaxed text-zinc-200 focus:outline-none sm:text-xs"
                             />
                           </div>
 
@@ -920,7 +920,7 @@ export function InteractiveSandbox() {
                               onChange={(e) => setVisitorName(e.target.value)}
                               placeholder="Your Name"
                               maxLength={40}
-                              className="mt-1.5 w-full rounded-lg border border-white/[0.15] bg-[#0a0a0e] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500"
+                              className="mt-1.5 w-full rounded-lg border border-white/[0.15] bg-[#0a0a0e] px-3 py-2 text-base text-zinc-100 placeholder:text-sm placeholder:text-zinc-500 sm:text-sm"
                             />
                           </div>
 

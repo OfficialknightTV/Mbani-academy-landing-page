@@ -227,7 +227,7 @@ export function StoryManifesto() {
                         onChange={(e) => setVisitorName(e.target.value)}
                         placeholder="Type your name to personalize…"
                         maxLength={40}
-                        className="min-h-[38px] w-full rounded-lg border border-white/[0.12] bg-[#0a0a0e] py-1.5 pl-8 pr-8 text-xs text-zinc-100 placeholder:text-zinc-500 transition-colors focus:border-white/30 focus:outline-none"
+                        className="min-h-[42px] w-full rounded-lg border border-white/[0.12] bg-[#0a0a0e] py-1.5 pl-8 pr-8 text-base text-zinc-100 placeholder:text-sm placeholder:text-zinc-500 transition-colors focus:border-white/30 focus:outline-none sm:min-h-[38px] sm:text-xs sm:placeholder:text-xs"
                       />
                       {visitorName && (
                         <button
