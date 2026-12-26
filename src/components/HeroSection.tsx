@@ -51,7 +51,7 @@ function AnimatedMetric({ raw }: { raw: string }) {
   return (
     <div
       ref={elRef}
-      className="font-mono text-3xl font-semibold tracking-tight text-zinc-100 tabular-nums sm:text-4xl"
+      className="font-mono text-2xl font-semibold tracking-tight text-zinc-100 tabular-nums sm:text-4xl"
     >
       {display}
     </div>
@@ -83,23 +83,23 @@ export function HeroSection() {
   };
 
   return (
-    <section id="top" className="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-24">
+    <section id="top" className="relative overflow-hidden pt-8 pb-12 sm:pt-20 sm:pb-24">
       {/* Soft top brushed silver radial wash fading seamlessly into global obsidian-to-graphite canvas */}
-      <div aria-hidden="true" className="oled-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[640px]" />
+      <div aria-hidden="true" className="oled-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[520px] sm:h-[640px]" />
 
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         {/* Centered proposition */}
         <div className="mx-auto max-w-3xl text-center">
-          <div className="reveal-up mb-6 flex justify-center">
+          <div className="reveal-up mb-4 flex justify-center sm:mb-6">
             <img
               src="./assets/brand/mbani-lockup-silver.svg"
               alt="MBANI"
               referrerPolicy="no-referrer"
-              className="brand-asset h-20 w-auto drop-shadow-[0_0_28px_rgba(255,255,255,0.12)] sm:h-24"
+              className="brand-asset h-14 w-auto drop-shadow-[0_0_28px_rgba(255,255,255,0.12)] sm:h-24"
             />
           </div>
 
-          <div className="reveal-up flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium tracking-wide text-zinc-400">
+          <div className="reveal-up flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[11px] font-medium tracking-wide text-zinc-400 sm:gap-x-2.5 sm:text-xs">
             <span className="font-mono text-zinc-200 tabular-nums whitespace-nowrap">MBANI Academy v3.18.4</span>
             <span aria-hidden="true" className="text-zinc-600">·</span>
             <span className="whitespace-nowrap">The Rebuild Story</span>
@@ -108,10 +108,10 @@ export function HeroSection() {
           </div>
 
           <h1
-            className="reveal-up mt-6 font-display font-bold tracking-[-0.035em] silver-text"
+            className="reveal-up mt-4 font-display font-bold tracking-[-0.035em] silver-text sm:mt-6"
             style={{
-              fontSize: 'clamp(2.5rem, 5.4vw, 4.5rem)',
-              lineHeight: 1.05,
+              fontSize: 'clamp(1.85rem, 5.4vw, 4.5rem)',
+              lineHeight: 1.07,
               animationDelay: '60ms',
             }}
           >
@@ -119,7 +119,7 @@ export function HeroSection() {
           </h1>
 
           <p
-            className="reveal-up mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg"
+            className="reveal-up mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:mt-6 sm:text-lg"
             style={{ animationDelay: '120ms' }}
           >
             Most learners collect bookmarks, stall halfway through videos, and end up with nothing to show an employer. We rebuilt Mbani Academy into a daily study studio where you query real data in your browser, earn every unlock, and ship portfolio work people can inspect.
@@ -127,14 +127,14 @@ export function HeroSection() {
 
           {/* Primary & secondary CTAs */}
           <div
-            className="reveal-up mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row"
+            className="reveal-up mt-6 flex flex-col items-center justify-center gap-2.5 sm:mt-9 sm:flex-row sm:gap-3.5"
             style={{ animationDelay: '180ms' }}
           >
             <a
               href={PRODUCTION_APP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-shimmer inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-zinc-100 px-7 py-3 text-sm font-semibold text-black shadow-[0_0_40px_rgba(255,255,255,0.16)] transition-all duration-200 hover:bg-white sm:w-auto whitespace-nowrap"
+              className="cta-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-zinc-100 px-6 py-2.5 text-sm font-semibold text-black shadow-[0_0_40px_rgba(255,255,255,0.16)] transition-all duration-200 hover:bg-white sm:min-h-[48px] sm:w-auto sm:px-7 sm:py-3 whitespace-nowrap"
             >
               <span>Begin Your First Lesson</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -142,14 +142,14 @@ export function HeroSection() {
 
             <a
               href="#story"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-[#0a0a0d] px-6 py-3 text-sm font-medium text-zinc-200 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.07] hover:text-white sm:w-auto whitespace-nowrap"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-[#0a0a0d] px-5 py-2.5 text-sm font-medium text-zinc-200 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.07] hover:text-white sm:min-h-[48px] sm:w-auto sm:px-6 sm:py-3 whitespace-nowrap"
             >
               <span>Read the Story</span>
               <ArrowDownRight className="h-4 w-4 text-zinc-400" aria-hidden="true" />
             </a>
           </div>
 
-          <p className="reveal-up mt-4 text-xs text-zinc-500 font-mono" style={{ animationDelay: '220ms' }}>
+          <p className="reveal-up mt-3 text-[11px] leading-relaxed text-zinc-500 font-mono sm:mt-4 sm:text-xs" style={{ animationDelay: '220ms' }}>
             mbani-academy.pages.dev · Web-native today · Offline capability coming soon with official Windows app
           </p>
         </div>
@@ -159,7 +159,7 @@ export function HeroSection() {
           ref={stageRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="reveal-up relative mx-auto mt-14 max-w-5xl"
+          className="reveal-up relative mx-auto mt-8 max-w-5xl sm:mt-14"
           style={{ animationDelay: '260ms' }}
         >
           {/* Floating architectural callouts clear of the screenshot chrome */}
@@ -251,18 +251,18 @@ export function HeroSection() {
         </div>
 
         {/* Full-width 4-column quantified metrics strip with animated counters */}
-        <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:mt-16 lg:grid-cols-4">
           {KEY_METRICS.map((item) => (
-            <div key={item.label} className="bg-[#060608] px-6 py-7 transition-colors hover:bg-[#0c0c10]">
+            <div key={item.label} className="bg-[#060608] px-4 py-4 transition-colors hover:bg-[#0c0c10] sm:px-6 sm:py-7">
               <AnimatedMetric raw={item.value} />
-              <div className="mt-2 text-sm font-medium text-zinc-200">{item.label}</div>
-              <div className="mt-1 text-xs leading-relaxed text-zinc-500">{item.context}</div>
+              <div className="mt-1 text-xs font-medium text-zinc-200 sm:mt-2 sm:text-sm">{item.label}</div>
+              <div className="mt-0.5 text-[11px] leading-snug text-zinc-500 sm:mt-1 sm:text-xs sm:leading-relaxed">{item.context}</div>
             </div>
           ))}
         </div>
 
         {/* Continuous brushed silver overhaul highlights marquee */}
-        <div className="marquee-viewport relative mt-10 overflow-hidden border-y border-white/[0.07] py-4 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div className="marquee-viewport relative mt-6 overflow-hidden border-y border-white/[0.07] py-3 sm:mt-10 sm:py-4 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           <div className="marquee-track items-center gap-8 text-xs font-mono tracking-wide text-zinc-400">
             {[...MARQUEE_ADVANTAGES, ...MARQUEE_ADVANTAGES].map((item, idx) => (
               <span key={`${item}-${idx}`} className="inline-flex shrink-0 items-center gap-8 whitespace-nowrap">

@@ -98,49 +98,49 @@ export function StoryManifesto() {
   const current = LEARNER_JOURNEY[stageIdx];
 
   return (
-    <section id="story" className="section-fade-divider relative overflow-x-clip py-24 sm:py-32">
+    <section id="story" className="section-fade-divider relative overflow-x-clip py-12 sm:py-24 lg:py-28">
       <div
         aria-hidden="true"
-        className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-[520px]"
+        className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-[400px] sm:h-[520px]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         {/* Opening narrative thesis */}
         <RevealSection className="mx-auto max-w-3xl text-center">
-          <div className="font-mono text-xs font-medium tracking-wide text-zinc-400">
+          <div className="font-mono text-[11px] font-medium tracking-wide text-zinc-400 sm:text-xs">
             Chapter 01 · Why We Rebuilt Everything
           </div>
           <h2
-            className="mt-4 font-display font-bold tracking-[-0.03em] silver-text"
-            style={{ fontSize: 'clamp(2rem, 4.2vw, 3.25rem)', lineHeight: 1.09 }}
+            className="mt-2.5 font-display font-bold tracking-[-0.03em] silver-text sm:mt-4"
+            style={{ fontSize: 'clamp(1.5rem, 4.2vw, 3.25rem)', lineHeight: 1.12 }}
           >
             People don&rsquo;t quit data science because they aren&rsquo;t smart.
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:mt-5 sm:text-lg">
             They quit because scattered tutorials never give them a desk, a rhythm, or proof they can point to. This is the story of how Mbani Academy stopped being a folder of notes and became a place to finish what you start.
           </p>
         </RevealSection>
 
         {/* Three-act editorial narrative row */}
-        <div className="mt-16 grid gap-5 lg:grid-cols-3">
+        <div className="mt-8 grid gap-3 sm:mt-16 sm:gap-5 lg:grid-cols-3">
           {STORY_BEATS.map((beat, idx) => (
             <RevealSection key={beat.chapter} delayMs={idx * 70} className="h-full">
               <SpotlightCard maxTiltDeg={2.5} className="h-full">
-                <div className="flex h-full flex-col justify-between p-7">
+                <div className="flex h-full flex-col justify-between p-4 sm:p-7">
                   <div>
-                    <div className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-4 font-mono text-xs text-zinc-400">
+                    <div className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-3 font-mono text-[11px] text-zinc-400 sm:pb-4 sm:text-xs">
                       <span>Act {beat.chapter}</span>
                       <span className="text-zinc-500">{beat.label}</span>
                     </div>
-                    <h3 className="mt-6 font-display text-xl font-semibold leading-snug tracking-tight text-zinc-100">
+                    <h3 className="mt-3.5 font-display text-lg font-semibold leading-snug tracking-tight text-zinc-100 sm:mt-6 sm:text-xl">
                       {beat.headline}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                    <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:mt-3 sm:text-sm">
                       {beat.body}
                     </p>
                   </div>
 
-                  <p className="mt-7 border-t border-white/[0.07] pt-4 text-xs leading-relaxed text-zinc-500">
+                  <p className="mt-4 border-t border-white/[0.07] pt-3 text-[11px] leading-relaxed text-zinc-500 sm:mt-7 sm:pt-4 sm:text-xs">
                     {beat.evidence}
                   </p>
                 </div>
@@ -150,14 +150,14 @@ export function StoryManifesto() {
         </div>
 
         {/* Interactive Learner Arc: picture yourself moving from Day 1 to Graduation */}
-        <RevealSection delayMs={120} className="mt-16">
+        <RevealSection delayMs={120} className="mt-8 sm:mt-16">
           <div className="overflow-hidden rounded-2xl border border-white/[0.1] bg-[#070709]">
-            <div className="flex flex-col gap-4 border-b border-white/[0.08] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-b border-white/[0.08] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-5">
               <div>
                 <div className="font-mono text-[11px] text-zinc-500">
                   The Arc of a Learner Inside v3.18.4
                 </div>
-                <div className="mt-1 font-display text-lg font-semibold text-zinc-100">
+                <div className="mt-1 font-display text-base font-semibold text-zinc-100 sm:text-lg">
                   What changes between your first click and your final credential.
                 </div>
               </div>
@@ -176,7 +176,7 @@ export function StoryManifesto() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setStageIdx(idx)}
-                      className={`min-h-[38px] shrink-0 rounded-lg px-3.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                      className={`min-h-[34px] shrink-0 rounded-lg px-3 text-xs font-medium transition-colors whitespace-nowrap sm:min-h-[38px] sm:px-3.5 ${
                         active
                           ? 'bg-zinc-100 text-black'
                           : 'text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-100'
@@ -189,21 +189,21 @@ export function StoryManifesto() {
               </div>
             </div>
 
-            <div key={current.id} className="tab-enter grid items-stretch gap-8 p-6 sm:p-8 lg:grid-cols-12">
+            <div key={current.id} className="tab-enter grid items-stretch gap-4 p-4 sm:gap-8 sm:p-8 lg:grid-cols-12">
               <div className="flex flex-col justify-between lg:col-span-8">
                 <div>
-                  <div className="font-mono text-xs text-zinc-400">
+                  <div className="font-mono text-[11px] text-zinc-400 sm:text-xs">
                     {current.stage} · {current.timeframe}
                   </div>
-                  <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-zinc-100 sm:text-3xl">
+                  <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-zinc-100 sm:mt-3 sm:text-3xl">
                     {current.title}
                   </h3>
-                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+                  <p className="mt-2.5 max-w-2xl text-xs leading-relaxed text-zinc-400 sm:mt-4 sm:text-base">
                     {current.narrative}
                   </p>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4 sm:mt-7 sm:gap-4 sm:pt-5">
                   <span className="text-xs font-medium text-zinc-300">
                     Outcome: <span className="font-normal text-zinc-400">{current.outcome}</span>
                   </span>
@@ -223,11 +223,11 @@ export function StoryManifesto() {
                 </div>
               </div>
 
-              <div className="flex flex-col justify-center rounded-xl border border-white/[0.08] bg-black p-6 text-center lg:col-span-4">
-                <div className="font-mono text-5xl font-semibold tracking-tight text-zinc-100 tabular-nums sm:text-6xl">
+              <div className="flex flex-row items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-black px-4 py-3.5 text-left sm:flex-col sm:justify-center sm:p-6 sm:text-center lg:col-span-4">
+                <div className="font-mono text-3xl font-semibold tracking-tight text-zinc-100 tabular-nums sm:text-6xl">
                   {current.metric}
                 </div>
-                <div className="mt-3 text-xs font-medium text-zinc-400">
+                <div className="text-xs font-medium text-zinc-400 sm:mt-3">
                   {current.metricLabel}
                 </div>
               </div>

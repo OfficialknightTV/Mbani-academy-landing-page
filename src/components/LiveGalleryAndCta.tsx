@@ -13,6 +13,7 @@ interface LiveScreenItem {
   src: string;
   alt: string;
   pinned?: boolean;
+  desktopOnly?: boolean;
 }
 
 const LIVE_SCREENS: LiveScreenItem[] = [
@@ -31,6 +32,7 @@ const LIVE_SCREENS: LiveScreenItem[] = [
     src: './assets/mbani-live/live-home.png',
     alt: 'Mbani Academy v3.18.4 Day Mode overview desk',
     pinned: true,
+    desktopOnly: true,
   },
   {
     id: 'courses',
@@ -38,6 +40,7 @@ const LIVE_SCREENS: LiveScreenItem[] = [
     meta: '4 Tracks · Strict Prerequisites',
     src: './assets/mbani-live/live-courses-night.png',
     alt: 'Mbani Academy v3.18.4 courses syllabus roadmap',
+    desktopOnly: true,
   },
   {
     id: 'sql',
@@ -59,6 +62,7 @@ const LIVE_SCREENS: LiveScreenItem[] = [
     meta: '11 Tabs · AI Library · Quality Audit',
     src: './assets/mbani-live/live-library-night.png',
     alt: 'Mbani Academy v3.18.4 Academy Library with datasets and audit tools',
+    desktopOnly: true,
   },
   {
     id: 'certificates',
@@ -73,6 +77,7 @@ const LIVE_SCREENS: LiveScreenItem[] = [
     meta: 'Firebase · Google Sign-In · JSON/ZIP Backup',
     src: './assets/mbani-live/live-settings-night.png',
     alt: 'Mbani Academy v3.18.4 Settings screen with Firebase Cloud Sync and backup exports',
+    desktopOnly: true,
   },
   {
     id: 'settings-byo',
@@ -80,6 +85,7 @@ const LIVE_SCREENS: LiveScreenItem[] = [
     meta: 'Gemini · Groq · OpenRouter (Key Required)',
     src: './assets/mbani-live/live-settings-byo-night.png',
     alt: 'Mbani Academy v3.18.4 Settings BYO API Key Vault and selective free-tier AI models',
+    desktopOnly: true,
   },
 ];
 
@@ -90,14 +96,14 @@ export function LiveGalleryAndCta() {
 
   return (
     <>
-      <section id="screens" className="section-fade-divider relative py-24 sm:py-32">
-        <div className="mx-auto max-w-6xl px-6">
-          <RevealSection className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <section id="screens" className="section-fade-divider relative py-12 sm:py-24 lg:py-28">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <RevealSection className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-4">
             <div className="max-w-2xl">
-              <div className="font-mono text-xs font-medium tracking-wide text-zinc-400">
+              <div className="font-mono text-[11px] font-medium tracking-wide text-zinc-400 sm:text-xs">
                 Chapter 07 · Unretouched Proof
               </div>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight silver-text sm:text-4xl">
+              <h2 className="mt-2.5 font-display text-2xl font-bold tracking-tight silver-text sm:mt-3 sm:text-4xl">
                 Every screen in this story is running live right now.
               </h2>
             </div>
@@ -105,16 +111,20 @@ export function LiveGalleryAndCta() {
               href={PRODUCTION_APP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 transition-colors hover:text-white whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-200 transition-colors hover:text-white sm:text-sm whitespace-nowrap shrink-0"
             >
               <span>Visit live platform</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </RevealSection>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-4 lg:grid-cols-3">
             {LIVE_SCREENS.map((screen, idx) => (
-              <RevealSection key={screen.id} delayMs={idx * 45}>
+              <RevealSection
+                key={screen.id}
+                delayMs={idx * 45}
+                className={screen.desktopOnly ? 'hidden md:block' : undefined}
+              >
                 <SpotlightCard maxTiltDeg={3} className="h-full">
                   <button
                     type="button"
@@ -140,14 +150,14 @@ export function LiveGalleryAndCta() {
                       )}
                       <span
                         aria-hidden="true"
-                        className="absolute right-2.5 bottom-2.5 flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-black/85 text-zinc-200 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                        className="absolute right-2 bottom-2 flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-black/85 text-zinc-200 opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:right-2.5 sm:bottom-2.5 sm:h-8 sm:w-8"
                       >
                         <Maximize2 className="h-3.5 w-3.5" />
                       </span>
                     </div>
-                    <div className="px-4 py-3.5">
-                      <div className="text-sm font-semibold text-zinc-100">{screen.title}</div>
-                      <div className="mt-0.5 text-xs text-zinc-500">{screen.meta}</div>
+                    <div className="px-2.5 py-2.5 sm:px-4 sm:py-3.5">
+                      <div className="truncate text-xs font-semibold text-zinc-100 sm:text-sm">{screen.title}</div>
+                      <div className="mt-0.5 truncate text-[10px] text-zinc-500 sm:text-xs">{screen.meta}</div>
                     </div>
                   </button>
                 </SpotlightCard>
@@ -158,43 +168,43 @@ export function LiveGalleryAndCta() {
       </section>
 
       {/* Final Conversion CTA */}
-      <section className="section-fade-divider relative overflow-hidden py-24 sm:py-32">
+      <section className="section-fade-divider relative overflow-hidden py-14 sm:py-24 lg:py-28">
         <div
           aria-hidden="true"
-          className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-[440px]"
+          className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-[340px] sm:h-[440px]"
         />
-        <div className="relative mx-auto max-w-4xl px-6 text-center">
+        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
           <RevealSection>
             <img
               src="./assets/brand/mbani-icon-silver.svg"
               alt="MBANI emblem"
               referrerPolicy="no-referrer"
-              className="brand-asset mx-auto mb-5 h-16 w-auto opacity-95 drop-shadow-[0_0_24px_rgba(255,255,255,0.12)]"
+              className="brand-asset mx-auto mb-4 h-12 w-auto opacity-95 drop-shadow-[0_0_24px_rgba(255,255,255,0.12)] sm:mb-5 sm:h-16"
             />
-            <div className="font-mono text-xs font-medium tracking-wide text-zinc-400">
+            <div className="font-mono text-[11px] font-medium tracking-wide text-zinc-400 sm:text-xs">
               Your Turn · MBANI Academy v3.18.4
             </div>
             <h2
-              className="mt-4 font-display font-bold tracking-[-0.03em] silver-text"
-              style={{ fontSize: 'clamp(2.1rem, 4.4vw, 3.6rem)', lineHeight: 1.08 }}
+              className="mt-3 font-display font-bold tracking-[-0.03em] silver-text sm:mt-4"
+              style={{ fontSize: 'clamp(1.65rem, 4.4vw, 3.6rem)', lineHeight: 1.1 }}
             >
               Your next chapter shouldn&rsquo;t live in another bookmark folder.
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-zinc-400">
+            <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-zinc-400 sm:mt-5 sm:text-base">
               Open a real study desk with structured tracks, live SQLite labs, cloud-synced progress, and credentials people can verify. Bring your own API key when you want AI tutoring—and watch for the official Windows app with full offline capability.
             </p>
-            <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+            <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row sm:gap-3.5">
               <a
                 href={PRODUCTION_APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cta-shimmer inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-zinc-100 px-8 py-3 text-sm font-semibold text-black shadow-[0_0_45px_rgba(255,255,255,0.18)] transition-all duration-200 hover:bg-white sm:w-auto whitespace-nowrap"
+                className="cta-shimmer inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-zinc-100 px-7 py-2.5 text-sm font-semibold text-black shadow-[0_0_45px_rgba(255,255,255,0.18)] transition-all duration-200 hover:bg-white sm:min-h-[50px] sm:w-auto sm:px-8 sm:py-3 whitespace-nowrap"
               >
                 <span>Begin Your First Lesson</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
-            <p className="mt-4 font-mono text-xs text-zinc-500">
+            <p className="mt-3.5 font-mono text-[11px] text-zinc-500 sm:mt-4 sm:text-xs">
               https://mbani-academy.pages.dev
             </p>
           </RevealSection>
@@ -202,8 +212,8 @@ export function LiveGalleryAndCta() {
       </section>
 
       {/* Quiet Footer */}
-      <footer className="section-fade-divider py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
+      <footer className="section-fade-divider py-8 sm:py-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
           <div className="flex items-center gap-3 text-xs text-zinc-500">
             <img
               src="./assets/brand/mbani-wordmark-silver.svg"

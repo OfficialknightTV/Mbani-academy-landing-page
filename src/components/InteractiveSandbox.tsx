@@ -375,22 +375,22 @@ export function InteractiveSandbox() {
   const elapsedPct = focusMins > 0 ? ((focusMins * 60 - secondsLeft) / (focusMins * 60)) * 100 : 0;
 
   return (
-    <section id="sandbox" className="section-fade-divider relative overflow-hidden py-24 sm:py-32">
+    <section id="sandbox" className="section-fade-divider relative overflow-hidden py-12 sm:py-24 lg:py-28">
       <div
         aria-hidden="true"
-        className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-[440px]"
+        className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-[360px] sm:h-[440px]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-6">
-        <RevealSection className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <RevealSection className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <div className="font-mono text-xs font-medium tracking-wide text-zinc-400">
+            <div className="font-mono text-[11px] font-medium tracking-wide text-zinc-400 sm:text-xs">
               Chapter 02 · Feel the Difference
             </div>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight silver-text sm:text-4xl">
+            <h2 className="mt-2.5 font-display text-2xl font-bold tracking-tight silver-text sm:mt-3 sm:text-4xl">
               Don&rsquo;t take our word for it. Sit down at the desk.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-zinc-400">
+            <p className="mt-2.5 text-sm leading-relaxed text-zinc-400 sm:mt-3 sm:text-base">
               Spend two minutes inside the rebuilt academy right here. Tap Courses to inspect strict locks, run SQL in Practice, pack a Capstone ZIP, preview your name on an A4 certificate—or flip any tab to its real screenshot from <span className="font-mono text-zinc-300 whitespace-nowrap">mbani-academy.pages.dev</span>.
             </p>
           </div>
@@ -399,19 +399,19 @@ export function InteractiveSandbox() {
             href={PRODUCTION_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-white/[0.15] bg-white/[0.04] px-4 py-2 text-xs font-semibold text-zinc-100 transition-colors hover:border-white/30 hover:bg-white/[0.09] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[40px] self-start items-center justify-center gap-1.5 rounded-xl border border-white/[0.15] bg-white/[0.04] px-4 py-2 text-xs font-semibold text-zinc-100 transition-colors hover:border-white/30 hover:bg-white/[0.09] md:self-auto whitespace-nowrap shrink-0"
           >
             <span>Open real studio</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </RevealSection>
 
-        <RevealSection delayMs={90} className="mt-10">
+        <RevealSection delayMs={90} className="mt-7 sm:mt-10">
           <div className="border-beam-ring rounded-2xl p-[1px]">
             <div className="relative z-10 overflow-hidden rounded-[15px] bg-[#060608] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.95)]">
-              {/* Authentic MBANI App Header Replica */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.09] bg-[#0a0a0d] px-4 py-3">
-                <div className="flex items-center gap-3">
+              {/* Authentic MBANI App Header Replica — full-width scrollable tab row on mobile */}
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/[0.09] bg-[#0a0a0d] px-3.5 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
+                <div className="order-1 flex items-center gap-3">
                   <img
                     src="./assets/brand/mbani-wordmark-silver.svg"
                     alt="MBANI"
@@ -423,11 +423,11 @@ export function InteractiveSandbox() {
                   </span>
                 </div>
 
-                {/* Clickable Top Navigation Tabs */}
+                {/* Clickable Top Navigation Tabs — drops cleanly to full row below sm */}
                 <nav
                   role="tablist"
                   aria-label="Interactive sandbox sections"
-                  className="flex flex-1 items-center gap-1 overflow-x-auto pb-0.5 sm:justify-center sm:pb-0"
+                  className="order-3 flex w-full items-center gap-1 overflow-x-auto border-t border-white/[0.07] pt-2.5 sm:order-2 sm:w-auto sm:flex-1 sm:justify-center sm:border-t-0 sm:pt-0"
                 >
                   {SANDBOX_TABS.map((tab) => {
                     const Icon = tab.icon;
@@ -457,7 +457,7 @@ export function InteractiveSandbox() {
                   type="button"
                   onClick={() => setShowRealShot((v) => !v)}
                   aria-pressed={showRealShot}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`order-2 inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap sm:order-3 ${
                     showRealShot
                       ? 'border-zinc-200/50 bg-white/[0.12] text-white'
                       : 'border-white/[0.12] bg-black/60 text-zinc-300 hover:border-white/25 hover:text-white'
@@ -469,7 +469,7 @@ export function InteractiveSandbox() {
               </div>
 
               {/* Sandbox Body */}
-              <div className="min-h-[450px] bg-[#050507] p-5 sm:p-6">
+              <div className="min-h-0 bg-[#050507] p-3.5 sm:min-h-[450px] sm:p-6">
                 {showRealShot ? (
                   <div key={`shot-${activeTab}`} className="tab-enter">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
@@ -496,27 +496,27 @@ export function InteractiveSandbox() {
                 ) : (
                   <div key={`view-${activeTab}`} className="tab-enter">
                     {activeTab === 'overview' && (
-                      <div className="grid gap-4 lg:grid-cols-12">
-                        <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0a0a0e] p-5 lg:col-span-7">
+                      <div className="grid gap-3 sm:gap-4 lg:grid-cols-12">
+                        <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0a0a0e] p-4 sm:p-5 lg:col-span-7">
                           <div>
-                            <div className="font-mono text-[11px] text-zinc-500">
+                            <div className="font-mono text-[10px] text-zinc-500 sm:text-[11px]">
                               MBANI Academy · Data Science · Cloud · Online
                             </div>
-                            <h3 className="mt-2 font-display text-2xl font-bold text-zinc-100">
+                            <h3 className="mt-1.5 font-display text-xl font-bold text-zinc-100 sm:mt-2 sm:text-2xl">
                               Data &amp; AI Study Desk
                             </h3>
-                            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                            <p className="mt-1.5 text-xs leading-relaxed text-zinc-400 sm:mt-2 sm:text-sm">
                               Structured lessons across Data Science, Data Analytics, Mathematics for Data &amp; AI, and AI Engineering—with in-browser SQL labs, Just-in-Time AI briefings (BYO API key), and QR-verified certificates.
                             </p>
                           </div>
 
-                          <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-white/[0.07] pt-5">
+                          <div className="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-white/[0.07] pt-4 sm:mt-6 sm:gap-4 sm:pt-5">
                             <div>
-                              <div className="font-mono text-3xl font-semibold tracking-tight text-white tabular-nums">
+                              <div className="font-mono text-2xl font-semibold tracking-tight text-white tabular-nums sm:text-3xl">
                                 {nowUtc}
                                 <span className="ml-2 text-xs font-normal text-zinc-500">UTC</span>
                               </div>
-                              <div className="mt-1 text-xs text-zinc-500">
+                              <div className="mt-1 text-[11px] text-zinc-500 sm:text-xs">
                                 108 unique lessons · 4 tracks · Up Next queue ready
                               </div>
                             </div>
@@ -525,14 +525,14 @@ export function InteractiveSandbox() {
                               <button
                                 type="button"
                                 onClick={() => setActiveTab('courses')}
-                                className="rounded-lg bg-zinc-100 px-3.5 py-2 text-xs font-semibold text-black hover:bg-white"
+                                className="rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-black hover:bg-white sm:px-3.5 sm:py-2"
                               >
                                 Browse Courses
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setActiveTab('practice')}
-                                className="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-zinc-200 hover:bg-white/[0.08]"
+                                className="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.08] sm:px-3.5 sm:py-2"
                               >
                                 Open SQL Lab
                               </button>
@@ -540,7 +540,7 @@ export function InteractiveSandbox() {
                           </div>
                         </div>
 
-                        <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0a0a0e] p-5 lg:col-span-5">
+                        <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0a0a0e] p-4 sm:p-5 lg:col-span-5">
                           <div>
                             <div className="flex items-center justify-between">
                               <span className="font-mono text-[11px] text-zinc-500">
@@ -568,22 +568,22 @@ export function InteractiveSandbox() {
                               </div>
                             </div>
 
-                            <div className="mt-5 font-mono text-4xl font-semibold tracking-tight text-zinc-100 tabular-nums">
+                            <div className="mt-3 font-mono text-3xl font-semibold tracking-tight text-zinc-100 tabular-nums sm:mt-5 sm:text-4xl">
                               {formatTimerSeconds(secondsLeft)}
                             </div>
 
-                            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
+                            <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/[0.08] sm:mt-3">
                               <div
                                 className="h-full rounded-full bg-zinc-200 transition-all duration-300"
                                 style={{ width: `${Math.max(4, elapsedPct)}%` }}
                               />
                             </div>
-                            <p className="mt-2.5 text-xs text-zinc-500">
+                            <p className="mt-2 text-[11px] text-zinc-500 sm:mt-2.5 sm:text-xs">
                               Completed sessions sync across devices with Google sign-in.
                             </p>
                           </div>
 
-                          <div className="mt-5 flex gap-2">
+                          <div className="mt-4 flex gap-2 sm:mt-5">
                             <button
                               type="button"
                               onClick={() => setTimerRunning((r) => !r)}
@@ -606,7 +606,7 @@ export function InteractiveSandbox() {
                           </div>
                         </div>
 
-                        <div className="grid gap-3 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
+                        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:col-span-12 lg:grid-cols-4">
                           {TRACKS.map((t) => (
                             <button
                               key={t.id}
@@ -615,12 +615,12 @@ export function InteractiveSandbox() {
                                 setTrackId(t.id);
                                 setActiveTab('courses');
                               }}
-                              className="rounded-xl border border-white/[0.08] bg-[#0a0a0e] p-4 text-left transition-colors hover:border-white/25 hover:bg-[#101016]"
+                              className="rounded-xl border border-white/[0.08] bg-[#0a0a0e] p-3 text-left transition-colors hover:border-white/25 hover:bg-[#101016] sm:p-4"
                             >
                               <div className="font-mono text-[10px] text-zinc-500">
-                                {t.modules} modules · {t.lessons} lessons
+                                {t.modules} mod · {t.lessons} lessons
                               </div>
-                              <div className="mt-1.5 text-sm font-semibold text-zinc-100">{t.name}</div>
+                              <div className="mt-1 text-xs font-semibold text-zinc-100 sm:mt-1.5 sm:text-sm">{t.name}</div>
                             </button>
                           ))}
                         </div>

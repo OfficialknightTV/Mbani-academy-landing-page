@@ -28,6 +28,10 @@
     text-wrap: balance;
   }
 
+  section[id] {
+    scroll-margin-top: 4.25rem;
+  }
+
   :focus-visible {
     outline: 2px solid #e4e4e7;
     outline-offset: 2px;

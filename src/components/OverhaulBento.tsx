@@ -119,7 +119,7 @@ function SqlTypingPreview() {
   const typed = SQL_FULL_QUERY.slice(0, charCount);
 
   return (
-    <div ref={containerRef} className="mt-6 overflow-hidden rounded-xl border border-white/[0.08] bg-black font-mono text-[11px] sm:text-xs">
+    <div ref={containerRef} className="mt-4 overflow-hidden rounded-xl border border-white/[0.08] bg-black font-mono text-[11px] sm:mt-6 sm:text-xs">
       <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] bg-white/[0.02] px-3.5 py-2 text-[11px] text-zinc-400">
         <span className="inline-flex min-w-0 items-center gap-1.5">
           <Database className="h-3 w-3 shrink-0 text-zinc-300" aria-hidden="true" />
@@ -136,7 +136,7 @@ function SqlTypingPreview() {
         </span>
       </div>
 
-      <pre className="min-h-[96px] overflow-x-auto whitespace-pre-wrap break-words px-3.5 py-3 leading-relaxed text-zinc-200 sm:whitespace-pre">
+      <pre className="min-h-[76px] overflow-x-auto whitespace-pre-wrap break-words px-3 py-2.5 leading-relaxed text-zinc-200 sm:min-h-[96px] sm:whitespace-pre sm:px-3.5 sm:py-3">
         <code>
           {highlightSqlSegment(typed)}
           <span
@@ -194,7 +194,7 @@ function AiTutorAnimatedPreview() {
   }, [active, reduced]);
 
   return (
-    <div ref={containerRef} className="mt-6 rounded-xl border border-white/[0.08] bg-black p-3.5">
+    <div ref={containerRef} className="mt-4 rounded-xl border border-white/[0.08] bg-black p-3 sm:mt-6 sm:p-3.5">
       <div className="flex items-center justify-between text-xs text-zinc-400">
         <span className="inline-flex items-center gap-2">
           <Sparkles className="h-3.5 w-3.5 text-zinc-200" aria-hidden="true" />
@@ -495,7 +495,7 @@ function GlobalThemeTogglePreview() {
   const isNight = theme === 'night';
 
   return (
-    <div className="mt-6">
+    <div className="mt-4 sm:mt-6">
       <div
         role="group"
         aria-label="Toggle site theme between Night and Day"
@@ -571,8 +571,8 @@ function CloudByoPreview() {
   }, [reduced]);
 
   return (
-    <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
-      <div className="rounded-xl border border-white/[0.08] bg-black p-3.5">
+    <div className="mt-4 grid gap-2 sm:mt-6 sm:grid-cols-2 sm:gap-2.5">
+      <div className="rounded-xl border border-white/[0.08] bg-black p-3 sm:p-3.5">
         <div className="flex items-center justify-between text-xs font-medium text-zinc-200">
           <span className="inline-flex items-center gap-2">
             <Cloud className="h-3.5 w-3.5 text-zinc-200" aria-hidden="true" />
@@ -585,7 +585,7 @@ function CloudByoPreview() {
         </p>
       </div>
 
-      <div className="rounded-xl border border-white/[0.1] bg-black p-3.5">
+      <div className="rounded-xl border border-white/[0.1] bg-black p-3 sm:p-3.5">
         <div className="flex items-center justify-between text-xs font-medium text-zinc-200">
           <span className="inline-flex items-center gap-2">
             <KeyRound className="h-3.5 w-3.5 text-zinc-200" aria-hidden="true" />
@@ -663,46 +663,58 @@ function CapabilityPreview({ type }: { type: OverhaulCapability['previewType'] }
   }
 }
 
+const DESKTOP_ONLY_CAPABILITY_IDS = new Set([
+  'today-queue',
+  'portfolio-zip',
+  'security-audit',
+  'verified-certs',
+  'windows-app',
+]);
+
 export function OverhaulBento() {
   return (
-    <section id="overhaul" className="section-fade-divider relative overflow-x-clip py-20 sm:py-28">
-      <div aria-hidden="true" className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-[460px]" />
-      <div className="relative mx-auto max-w-6xl px-6">
+    <section id="overhaul" className="section-fade-divider relative overflow-x-clip py-12 sm:py-24 lg:py-28">
+      <div aria-hidden="true" className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-[360px] sm:h-[460px]" />
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <RevealSection className="max-w-2xl">
-          <div className="font-mono text-xs font-medium tracking-wide text-zinc-400">
+          <div className="font-mono text-[11px] font-medium tracking-wide text-zinc-400 sm:text-xs">
             Chapter 04 · Built for Momentum
           </div>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight silver-text sm:text-4xl">
+          <h2 className="mt-2.5 font-display text-2xl font-bold tracking-tight silver-text sm:mt-3 sm:text-4xl">
             Nine decisions that turn good intentions into finished work.
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-zinc-400">
+          <p className="mt-2.5 text-sm leading-relaxed text-zinc-400 sm:mt-3 sm:text-base">
             Every feature exists to remove a reason learners quit—from zero-install SQLite labs and Just-in-Time AI briefings to stepped GitHub exports, security ticks, and the global Day/Night theme switch below.
           </p>
         </RevealSection>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {OVERHAUL_CAPABILITIES.map((cap, idx) => (
-            <RevealSection
-              key={cap.id}
-              delayMs={idx * 55}
-              className={`min-w-0 ${cap.span === 'wide' ? 'md:col-span-2' : 'md:col-span-1'}`}
-            >
+        <div className="mt-7 grid gap-3 sm:mt-12 sm:gap-4 md:grid-cols-3">
+          {OVERHAUL_CAPABILITIES.map((cap, idx) => {
+            const desktopOnly = DESKTOP_ONLY_CAPABILITY_IDS.has(cap.id);
+            return (
+              <RevealSection
+                key={cap.id}
+                delayMs={idx * 55}
+                className={`min-w-0 ${desktopOnly ? 'hidden md:block ' : ''}${
+                  cap.span === 'wide' ? 'md:col-span-2' : 'md:col-span-1'
+                }`}
+              >
               <SpotlightCard className="h-full min-w-0" maxTiltDeg={3.5}>
-                <div className="flex h-full min-w-0 flex-col justify-between p-6 sm:p-7">
+                <div className="flex h-full min-w-0 flex-col justify-between p-4 sm:p-7">
                   <div className="min-w-0">
                     <div className="flex items-baseline justify-between gap-4">
-                      <span className="truncate font-mono text-xs text-zinc-500 tabular-nums">
+                      <span className="truncate font-mono text-[11px] text-zinc-500 tabular-nums sm:text-xs">
                         {cap.index} · {cap.detail}
                       </span>
-                      <span className="font-mono text-xs font-medium text-zinc-200 tabular-nums whitespace-nowrap shrink-0">
+                      <span className="font-mono text-[11px] font-medium text-zinc-200 tabular-nums whitespace-nowrap shrink-0 sm:text-xs">
                         {cap.metric}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-display text-xl font-semibold tracking-tight text-zinc-100">
+                    <h3 className="mt-2.5 font-display text-lg font-semibold tracking-tight text-zinc-100 sm:mt-4 sm:text-xl">
                       {cap.title}
                     </h3>
-                    <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-zinc-400">
+                    <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-zinc-400 sm:mt-2.5 sm:text-sm">
                       {cap.description}
                     </p>
                   </div>
@@ -711,7 +723,8 @@ export function OverhaulBento() {
                 </div>
               </SpotlightCard>
             </RevealSection>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
