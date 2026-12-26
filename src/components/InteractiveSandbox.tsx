@@ -23,13 +23,13 @@ import {
   Sparkles,
   Terminal,
 } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
 import {
   PRODUCTION_APP_URL,
   formatTimerSeconds,
   isReadOnlySqlQuery,
 } from '../utils/comparison';
 import { RevealSection } from './RevealSection';
+import { ThemedImage } from './ThemedImage';
 
 type SandboxTabId =
   | 'overview'
@@ -53,49 +53,49 @@ const SANDBOX_TABS: SandboxTabDef[] = [
     id: 'overview',
     label: 'Overview',
     icon: LayoutDashboard,
-    screenshot: '/assets/mbani-live/live-overview-night.png',
+    screenshot: './assets/mbani-live/live-overview-night.png',
     screenshotAlt: 'Live Mbani Academy Overview Study Desk capture',
   },
   {
     id: 'courses',
     label: 'Courses',
     icon: BookOpen,
-    screenshot: '/assets/mbani-live/live-courses-night.png',
+    screenshot: './assets/mbani-live/live-courses-night.png',
     screenshotAlt: 'Live Mbani Academy Courses roadmap capture',
   },
   {
     id: 'practice',
     label: 'Practice',
     icon: Code2,
-    screenshot: '/assets/mbani-live/live-practice-night.png',
+    screenshot: './assets/mbani-live/live-practice-night.png',
     screenshotAlt: 'Live Mbani Academy WebAssembly SQLite Practice lab capture',
   },
   {
     id: 'projects',
     label: 'Projects',
     icon: FolderGit2,
-    screenshot: '/assets/mbani-live/live-projects-night.png',
+    screenshot: './assets/mbani-live/live-projects-night.png',
     screenshotAlt: 'Live Mbani Academy Projects and Capstones capture',
   },
   {
     id: 'library',
     label: 'Library',
     icon: Layers,
-    screenshot: '/assets/mbani-live/live-library-night.png',
+    screenshot: './assets/mbani-live/live-library-night.png',
     screenshotAlt: 'Live Mbani Academy Library capture',
   },
   {
     id: 'certificates',
     label: 'Certificates',
     icon: Award,
-    screenshot: '/assets/mbani-live/live-certificates-night.png',
+    screenshot: './assets/mbani-live/live-certificates-night.png',
     screenshotAlt: 'Live Mbani Academy Obsidian A4 Certificates capture',
   },
   {
     id: 'settings',
     label: 'Settings',
     icon: Settings,
-    screenshot: '/assets/mbani-live/live-settings-byo-night.png',
+    screenshot: './assets/mbani-live/live-settings-byo-night.png',
     screenshotAlt: 'Live Mbani Academy Settings & BYO API Key Vault capture',
   },
 ];
@@ -260,7 +260,6 @@ const BYO_MODELS = [
 ];
 
 export function InteractiveSandbox() {
-  const { liveImg } = useTheme();
   const [activeTab, setActiveTab] = useState<SandboxTabId>('overview');
   const [showRealShot, setShowRealShot] = useState(false);
 
@@ -376,23 +375,23 @@ export function InteractiveSandbox() {
   const elapsedPct = focusMins > 0 ? ((focusMins * 60 - secondsLeft) / (focusMins * 60)) * 100 : 0;
 
   return (
-    <section id="sandbox" className="relative overflow-hidden border-t border-white/[0.06] bg-black py-24 sm:py-32">
+    <section id="sandbox" className="section-fade-divider relative overflow-hidden py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_65%_55%_at_50%_0%,rgba(228,228,231,0.08),transparent_70%)]"
+        className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-[440px]"
       />
 
       <div className="relative mx-auto max-w-6xl px-6">
         <RevealSection className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <div className="font-mono text-xs font-medium tracking-wide text-zinc-400">
-              01. Interactive Academy Sandbox
+              Chapter 02 · Feel the Difference
             </div>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight silver-text sm:text-4xl">
-              Tap every section before you even launch.
+              Don&rsquo;t take our word for it. Sit down at the desk.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-zinc-400">
-              Click through Overview, Courses, Practice, Projects, Library, Certificates, and Settings right here—or switch any tab to its real captured screenshot from <span className="font-mono text-zinc-300 whitespace-nowrap">mbani-academy.pages.dev</span>.
+              Spend two minutes inside the rebuilt academy right here. Tap Courses to inspect strict locks, run SQL in Practice, pack a Capstone ZIP, preview your name on an A4 certificate—or flip any tab to its real screenshot from <span className="font-mono text-zinc-300 whitespace-nowrap">mbani-academy.pages.dev</span>.
             </p>
           </div>
 
@@ -414,7 +413,7 @@ export function InteractiveSandbox() {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.09] bg-[#0a0a0d] px-4 py-3">
                 <div className="flex items-center gap-3">
                   <img
-                    src="/assets/brand/mbani-wordmark-silver.svg"
+                    src="./assets/brand/mbani-wordmark-silver.svg"
                     alt="MBANI"
                     referrerPolicy="no-referrer"
                     className="brand-asset h-3.5 w-auto opacity-95"
@@ -486,8 +485,8 @@ export function InteractiveSandbox() {
                       </button>
                     </div>
                     <div className="overflow-hidden rounded-xl border border-white/[0.1] bg-black">
-                      <img
-                        src={liveImg(activeTabDef.screenshot)}
+                      <ThemedImage
+                        src={activeTabDef.screenshot}
                         alt={activeTabDef.screenshotAlt}
                         referrerPolicy="no-referrer"
                         className="aspect-[16/10] w-full object-cover object-top"
@@ -949,7 +948,7 @@ export function InteractiveSandbox() {
                           <div className="w-full rounded-xl border border-zinc-400/35 bg-gradient-to-br from-[#0e0e12] via-black to-[#09090b] p-6 sm:p-8 shadow-2xl">
                             <div className="flex items-center justify-between border-b border-white/[0.1] pb-4">
                               <img
-                                src="/assets/brand/mbani-wordmark-silver.svg"
+                                src="./assets/brand/mbani-wordmark-silver.svg"
                                 alt="MBANI"
                                 referrerPolicy="no-referrer"
                                 className="brand-asset h-3.5 w-auto"

@@ -1,31 +1,31 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
 import { TIMELINE_RELEASES } from '../data/mbaniData';
 import { computeEvolutionProgress, getAdjacentIndex } from '../utils/comparison';
 import { RevealSection } from './RevealSection';
 import { SpotlightCard } from './SpotlightCard';
+import { ThemedImage } from './ThemedImage';
 
 export function EvolutionTimeline() {
-  const { liveImg } = useTheme();
   const [selectedIndex, setSelectedIndex] = useState(TIMELINE_RELEASES.length - 1);
   const active = TIMELINE_RELEASES[selectedIndex];
   const progress = computeEvolutionProgress(selectedIndex, TIMELINE_RELEASES.length);
 
   return (
-    <section id="evolution" className="relative border-t border-white/[0.06] bg-[#030304] py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="evolution" className="section-fade-divider relative py-24 sm:py-32">
+      <div aria-hidden="true" className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-96" />
+      <div className="relative mx-auto max-w-6xl px-6">
         <RevealSection>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <div className="font-mono text-xs font-medium tracking-wide text-zinc-400">
-                05. Version Evolution
+                Chapter 06 · How We Got Here
               </div>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight silver-text sm:text-4xl">
-                From static v1.0 notes to enterprise-grade v3.18.4.
+                Six chapters of rebuilding until the studio matched the ambition.
               </h2>
               <p className="mt-3 text-base leading-relaxed text-zinc-400">
-                Step through each milestone in the overhaul—from the earliest local file archive to the hardened learning studio running live today.
+                We didn&rsquo;t ship v3.18.4 overnight. Step through every phase—from a quiet folder of written notes to the hardened learning studio running live today.
               </p>
             </div>
 
@@ -140,8 +140,8 @@ export function EvolutionTimeline() {
 
               <div className="flex min-w-0 items-center lg:col-span-7">
                 <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.1] bg-black">
-                  <img
-                    src={liveImg(active.image)}
+                  <ThemedImage
+                    src={active.image}
                     alt={active.imageAlt}
                     referrerPolicy="no-referrer"
                     className={`h-full w-full object-cover object-top transition-all duration-500 ${

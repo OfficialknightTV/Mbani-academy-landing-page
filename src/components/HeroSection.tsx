@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Moon, ShieldCheck, Sun } from 'lucide-rea
 import { useTheme } from '../context/ThemeContext';
 import { KEY_METRICS, MARQUEE_ADVANTAGES } from '../data/mbaniData';
 import { PRODUCTION_APP_URL, computeTiltTransform } from '../utils/comparison';
+import { ThemedImage } from './ThemedImage';
 
 function AnimatedMetric({ raw }: { raw: string }) {
   const target = parseInt(raw, 10);
@@ -58,7 +59,7 @@ function AnimatedMetric({ raw }: { raw: string }) {
 }
 
 export function HeroSection() {
-  const { theme, liveImg } = useTheme();
+  const { theme } = useTheme();
   const stageRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ rotateX: 4, rotateY: 0, glowX: 50, glowY: 20, hovering: false });
 
@@ -81,20 +82,17 @@ export function HeroSection() {
     setTilt({ rotateX: 4, rotateY: 0, glowX: 50, glowY: 20, hovering: false });
   };
 
-  const activeImage = liveImg('/assets/mbani-live/live-overview-night.png');
-
   return (
-    <section id="top" className="relative overflow-hidden bg-black pt-14 pb-20 sm:pt-20 sm:pb-24">
-      {/* Architectural OLED grid + top brushed silver radial wash */}
-      <div aria-hidden="true" className="oled-grid-bg pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_18%,#000_40%,transparent_100%)]" />
-      <div aria-hidden="true" className="oled-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[580px]" />
+    <section id="top" className="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-24">
+      {/* Soft top brushed silver radial wash fading seamlessly into global obsidian-to-graphite canvas */}
+      <div aria-hidden="true" className="oled-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[640px]" />
 
       <div className="relative mx-auto max-w-6xl px-6">
         {/* Centered proposition */}
         <div className="mx-auto max-w-3xl text-center">
           <div className="reveal-up mb-6 flex justify-center">
             <img
-              src="/assets/brand/mbani-lockup-silver.svg"
+              src="./assets/brand/mbani-lockup-silver.svg"
               alt="MBANI"
               referrerPolicy="no-referrer"
               className="brand-asset h-20 w-auto drop-shadow-[0_0_28px_rgba(255,255,255,0.12)] sm:h-24"
@@ -102,9 +100,9 @@ export function HeroSection() {
           </div>
 
           <div className="reveal-up flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium tracking-wide text-zinc-400">
-            <span className="font-mono text-zinc-200 tabular-nums whitespace-nowrap">v3.18.4</span>
+            <span className="font-mono text-zinc-200 tabular-nums whitespace-nowrap">MBANI Academy v3.18.4</span>
             <span aria-hidden="true" className="text-zinc-600">·</span>
-            <span className="whitespace-nowrap">Complete Platform Overhaul</span>
+            <span className="whitespace-nowrap">The Rebuild Story</span>
             <span aria-hidden="true" className="hidden text-zinc-600 sm:inline">·</span>
             <span className="w-full text-zinc-500 sm:w-auto sm:text-zinc-400">Data Science, Analytics, Maths &amp; AI</span>
           </div>
@@ -117,14 +115,14 @@ export function HeroSection() {
               animationDelay: '60ms',
             }}
           >
-            From static notes to an enterprise study studio.
+            Watching tutorials never got anyone hired.
           </h1>
 
           <p
             className="reveal-up mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg"
             style={{ animationDelay: '120ms' }}
           >
-            Mbani Academy has been rebuilt from the ground up into a web-native learning workspace—pairing 108 structured lessons with in-browser WebAssembly SQLite labs, Just-in-Time AI tutoring, guided daily study loops, and GitHub portfolio exports.
+            Most learners collect bookmarks, stall halfway through videos, and end up with nothing to show an employer. We rebuilt Mbani Academy into a daily study studio where you query real data in your browser, earn every unlock, and ship portfolio work people can inspect.
           </p>
 
           {/* Primary & secondary CTAs */}
@@ -138,15 +136,15 @@ export function HeroSection() {
               rel="noopener noreferrer"
               className="cta-shimmer inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-zinc-100 px-7 py-3 text-sm font-semibold text-black shadow-[0_0_40px_rgba(255,255,255,0.16)] transition-all duration-200 hover:bg-white sm:w-auto whitespace-nowrap"
             >
-              <span>Open Live Academy</span>
+              <span>Begin Your First Lesson</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
             <a
-              href="#sandbox"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-white/[0.03] px-6 py-3 text-sm font-medium text-zinc-200 backdrop-blur-sm transition-all duration-200 hover:border-white/30 hover:bg-white/[0.07] hover:text-white sm:w-auto whitespace-nowrap"
+              href="#story"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-[#0a0a0d] px-6 py-3 text-sm font-medium text-zinc-200 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.07] hover:text-white sm:w-auto whitespace-nowrap"
             >
-              <span>Try Interactive Sandbox</span>
+              <span>Read the Story</span>
               <ArrowDownRight className="h-4 w-4 text-zinc-400" aria-hidden="true" />
             </a>
           </div>
@@ -165,12 +163,12 @@ export function HeroSection() {
           style={{ animationDelay: '260ms' }}
         >
           {/* Floating architectural callouts clear of the screenshot chrome */}
-          <div className="float-slow pointer-events-none absolute -left-8 -top-5 z-20 hidden rounded-xl border border-white/[0.14] bg-zinc-950/95 px-4 py-2.5 shadow-2xl backdrop-blur-md xl:block">
+          <div className="float-slow pointer-events-none absolute -left-12 -top-12 z-20 hidden rounded-xl border border-white/[0.14] bg-zinc-950/95 px-4 py-2.5 shadow-2xl xl:block">
             <div className="font-mono text-[10px] text-zinc-500">Live Engine</div>
             <div className="mt-0.5 text-xs font-semibold text-zinc-100">WebAssembly sql.js Sandbox</div>
           </div>
 
-          <div className="float-slower pointer-events-none absolute -right-8 bottom-12 z-20 hidden items-center gap-2.5 rounded-xl border border-white/[0.14] bg-zinc-950/95 px-4 py-2.5 shadow-2xl backdrop-blur-md xl:flex">
+          <div className="float-slower pointer-events-none absolute -right-8 bottom-12 z-20 hidden items-center gap-2.5 rounded-xl border border-white/[0.14] bg-zinc-950/95 px-4 py-2.5 shadow-2xl xl:flex">
             <ShieldCheck className="h-4 w-4 text-zinc-300" aria-hidden="true" />
             <div>
               <div className="font-mono text-[10px] text-zinc-500">Release v3.18.4</div>
@@ -178,10 +176,10 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Backlit silver ambient aura behind frame */}
+          {/* Backlit silver ambient aura behind frame (zero CSS blur) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-6 -top-6 h-40 rounded-full bg-gradient-to-b from-zinc-300/[0.12] via-zinc-500/[0.04] to-transparent blur-3xl"
+            className="pointer-events-none absolute -inset-x-8 -top-10 h-44 bg-[radial-gradient(ellipse_60%_70%_at_50%_60%,rgba(228,228,231,0.14),transparent_72%)]"
           />
 
           <div
@@ -217,21 +215,21 @@ export function HeroSection() {
                   ) : (
                     <Sun className="h-3 w-3" aria-hidden="true" />
                   )}
-                  <span>{theme === 'night' ? 'Night theme' : 'Day theme'} · toggle in 03</span>
+                  <span>{theme === 'night' ? 'Night theme' : 'Day theme'} · toggle in 04</span>
                 </a>
               </div>
 
               {/* Real captured screenshot from https://mbani-academy.pages.dev */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-950">
-                <img
-                  src={activeImage}
+                <ThemedImage
+                  src="./assets/mbani-live/live-overview-night.png"
                   alt={
                     theme === 'night'
                       ? 'Mbani Academy v3.18.4 live Study Desk in Night mode'
                       : 'Mbani Academy v3.18.4 live Study Desk in Day mode'
                   }
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-top transition-opacity duration-300"
+                  className="h-full w-full object-cover object-top"
                 />
                 {/* Soft bottom vignette grounding frame into OLED black */}
                 <div

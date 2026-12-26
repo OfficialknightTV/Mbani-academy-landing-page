@@ -1,29 +1,28 @@
 import React from 'react';
 import { ArrowUpRight, Cloud, Download, KeyRound, MonitorDown, ShieldCheck } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
 import { PRODUCTION_APP_URL } from '../utils/comparison';
 import { RevealSection } from './RevealSection';
 import { SpotlightCard } from './SpotlightCard';
+import { ThemedImage } from './ThemedImage';
 
 export function CloudSyncSettingsShowcase() {
-  const { liveImg } = useTheme();
   return (
-    <section id="settings-showcase" className="relative overflow-hidden border-t border-white/[0.06] bg-black py-24 sm:py-32">
+    <section id="settings-showcase" className="section-fade-divider relative overflow-hidden py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,rgba(228,228,231,0.08),transparent_70%)]"
+        className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-96"
       />
 
       <div className="relative mx-auto max-w-6xl px-6">
         <RevealSection className="max-w-3xl">
           <div className="font-mono text-xs font-medium tracking-wide text-zinc-400">
-            04. Settings · Cloud Sync &amp; Bring Your Own AI Keys
+            Chapter 05 · You Own Every Line
           </div>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight silver-text sm:text-4xl">
-            Your progress in the cloud. Your own API key for selective AI models.
+            No lock-in. No hidden AI bills. Just your progress and your keys.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-400">
-            Real captures straight from <span className="font-mono text-zinc-300">mbani-academy.pages.dev/#settings</span>. Sign in with Google to sync progress across devices, export JSON or ZIP backups anytime, and choose from 10 free-tier models across Gemini, Groq, and OpenRouter—<strong className="font-medium text-zinc-200">you will need your own API key to access AI features</strong>.
+            Captured live from <span className="font-mono text-zinc-300">mbani-academy.pages.dev/#settings</span>. Sign in with Google to carry your momentum between devices, pull down full JSON or ZIP backups whenever you want, and pick from 10 free-tier models across Gemini, Groq, and OpenRouter—<strong className="font-medium text-zinc-200">you will need your own API key to access AI features</strong>.
           </p>
         </RevealSection>
 
@@ -40,8 +39,8 @@ export function CloudSyncSettingsShowcase() {
               </div>
 
               <div className="mt-4 overflow-hidden rounded-xl border border-white/[0.1] bg-black">
-                <img
-                  src={liveImg('/assets/mbani-live/live-settings-night.png')}
+                <ThemedImage
+                  src="./assets/mbani-live/live-settings-night.png"
                   alt="Mbani Academy v3.18.4 Settings screen showing Firebase Cloud Sync, Google sign-in, and Backup JSON/ZIP exports"
                   referrerPolicy="no-referrer"
                   className="aspect-[16/10] w-full object-cover object-top"
@@ -74,8 +73,8 @@ export function CloudSyncSettingsShowcase() {
               </div>
 
               <div className="mt-4 overflow-hidden rounded-xl border border-white/[0.1] bg-black">
-                <img
-                  src={liveImg('/assets/mbani-live/live-settings-byo-night.png')}
+                <ThemedImage
+                  src="./assets/mbani-live/live-settings-byo-night.png"
                   alt="Mbani Academy v3.18.4 Settings BYO API Key Vault for Google Gemini, Groq LPU, and OpenRouter free models"
                   referrerPolicy="no-referrer"
                   className="aspect-[16/10] w-full object-cover object-top"

@@ -1,0 +1,240 @@
+import React, { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { RevealSection } from './RevealSection';
+import { SpotlightCard } from './SpotlightCard';
+
+interface StoryBeat {
+  chapter: string;
+  label: string;
+  headline: string;
+  body: string;
+  evidence: string;
+}
+
+const STORY_BEATS: StoryBeat[] = [
+  {
+    chapter: 'I',
+    label: 'The Trap',
+    headline: 'Where self-teaching quietly breaks.',
+    body: 'It rarely fails on day one. It fails on week three—when twenty browser tabs, passive videos, and zero checkpoints leave you wondering if you actually learned anything.',
+    evidence: 'Passive watching builds familiarity, not employable skill.',
+  },
+  {
+    chapter: 'II',
+    label: 'The Confession',
+    headline: 'Our first version wasn’t enough either.',
+    body: 'Legacy Mbani was a dark desktop wrapper holding written notes. Its own modal admitted “No AI calls.” Progress stopped on one machine with “Cloud sync — not configured.”',
+    evidence: 'We archived those screenshots right below so nothing is hidden.',
+  },
+  {
+    chapter: 'III',
+    label: 'The Rebuild',
+    headline: 'So we tore it down and built a real desk.',
+    body: 'A web-native studio where SQLite runs inside your browser, strict prerequisites earn every unlock, daily focus logs build streaks, and finished work exports straight to GitHub.',
+    evidence: '108 lessons · 25 CSV datasets · 20 rubric builds · live at v3.18.4.',
+  },
+];
+
+interface JourneyStage {
+  id: string;
+  stage: string;
+  timeframe: string;
+  title: string;
+  narrative: string;
+  outcome: string;
+  metric: string;
+  metricLabel: string;
+}
+
+const LEARNER_JOURNEY: JourneyStage[] = [
+  {
+    id: 'day-1',
+    stage: 'Day 1',
+    timeframe: 'First 30 minutes',
+    title: 'Stop setting up. Start querying.',
+    narrative:
+      'Open your browser straight into the Study Desk. No broken installs, no hunting for sample spreadsheets—your first SQLite query runs inside WebAssembly on real retail rows before your coffee cools.',
+    outcome: 'First passing SQL result & active daily streak started',
+    metric: '0',
+    metricLabel: 'local installs needed',
+  },
+  {
+    id: 'week-2',
+    stage: 'Week 2',
+    timeframe: 'Building the habit',
+    title: 'Momentum that actually survives busy weeks.',
+    narrative:
+      'The Guided Today Queue picks your next lesson and hands you a timed focus loop. Every quiz unlocks contextual AI briefings (using your own Gemini, Groq, or OpenRouter key) so you fix gaps right when they happen.',
+    outcome: 'Strict prerequisite gating keeps foundations rock-solid',
+    metric: '231',
+    metricLabel: 'graded exercises waiting',
+  },
+  {
+    id: 'week-6',
+    stage: 'Month 2',
+    timeframe: 'Proof over promises',
+    title: 'Build projects a hiring manager can inspect.',
+    narrative:
+      'No copy-pasted toy exercises. Work through 16 applied projects and 4 rubric-checked capstones—revenue audits, churn risk, credit review—and export a clean GitHub-ready ZIP package in one click.',
+    outcome: 'README, SQL queries, starter CSV & rubric evidence bundled',
+    metric: '20',
+    metricLabel: 'portfolio builds & capstones',
+  },
+  {
+    id: 'finish',
+    stage: 'Graduate',
+    timeframe: 'Own the outcome',
+    title: 'Walk away with proof anyone can verify.',
+    narrative:
+      'Your lessons, attempts, notes, and certificates sync through Google sign-in and export to JSON or ZIP backups anytime. Track credentials and the Whole-Academy Award carry QR codes and SHA-256 verification digests.',
+    outcome: 'Obsidian A4 Edition v3 credentials · yours forever',
+    metric: '5',
+    metricLabel: 'SHA-256 verified awards',
+  },
+];
+
+export function StoryManifesto() {
+  const [stageIdx, setStageIdx] = useState(0);
+  const current = LEARNER_JOURNEY[stageIdx];
+
+  return (
+    <section id="story" className="section-fade-divider relative overflow-x-clip py-24 sm:py-32">
+      <div
+        aria-hidden="true"
+        className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-[520px]"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-6">
+        {/* Opening narrative thesis */}
+        <RevealSection className="mx-auto max-w-3xl text-center">
+          <div className="font-mono text-xs font-medium tracking-wide text-zinc-400">
+            Chapter 01 · Why We Rebuilt Everything
+          </div>
+          <h2
+            className="mt-4 font-display font-bold tracking-[-0.03em] silver-text"
+            style={{ fontSize: 'clamp(2rem, 4.2vw, 3.25rem)', lineHeight: 1.09 }}
+          >
+            People don&rsquo;t quit data science because they aren&rsquo;t smart.
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            They quit because scattered tutorials never give them a desk, a rhythm, or proof they can point to. This is the story of how Mbani Academy stopped being a folder of notes and became a place to finish what you start.
+          </p>
+        </RevealSection>
+
+        {/* Three-act editorial narrative row */}
+        <div className="mt-16 grid gap-5 lg:grid-cols-3">
+          {STORY_BEATS.map((beat, idx) => (
+            <RevealSection key={beat.chapter} delayMs={idx * 70} className="h-full">
+              <SpotlightCard maxTiltDeg={2.5} className="h-full">
+                <div className="flex h-full flex-col justify-between p-7">
+                  <div>
+                    <div className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-4 font-mono text-xs text-zinc-400">
+                      <span>Act {beat.chapter}</span>
+                      <span className="text-zinc-500">{beat.label}</span>
+                    </div>
+                    <h3 className="mt-6 font-display text-xl font-semibold leading-snug tracking-tight text-zinc-100">
+                      {beat.headline}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                      {beat.body}
+                    </p>
+                  </div>
+
+                  <p className="mt-7 border-t border-white/[0.07] pt-4 text-xs leading-relaxed text-zinc-500">
+                    {beat.evidence}
+                  </p>
+                </div>
+              </SpotlightCard>
+            </RevealSection>
+          ))}
+        </div>
+
+        {/* Interactive Learner Arc: picture yourself moving from Day 1 to Graduation */}
+        <RevealSection delayMs={120} className="mt-16">
+          <div className="overflow-hidden rounded-2xl border border-white/[0.1] bg-[#070709]">
+            <div className="flex flex-col gap-4 border-b border-white/[0.08] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <div className="font-mono text-[11px] text-zinc-500">
+                  The Arc of a Learner Inside v3.18.4
+                </div>
+                <div className="mt-1 font-display text-lg font-semibold text-zinc-100">
+                  What changes between your first click and your final credential.
+                </div>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Learner journey chapters"
+                className="flex items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0"
+              >
+                {LEARNER_JOURNEY.map((item, idx) => {
+                  const active = idx === stageIdx;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setStageIdx(idx)}
+                      className={`min-h-[38px] shrink-0 rounded-lg px-3.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                        active
+                          ? 'bg-zinc-100 text-black'
+                          : 'text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-100'
+                      }`}
+                    >
+                      {item.stage}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div key={current.id} className="tab-enter grid items-stretch gap-8 p-6 sm:p-8 lg:grid-cols-12">
+              <div className="flex flex-col justify-between lg:col-span-8">
+                <div>
+                  <div className="font-mono text-xs text-zinc-400">
+                    {current.stage} · {current.timeframe}
+                  </div>
+                  <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-zinc-100 sm:text-3xl">
+                    {current.title}
+                  </h3>
+                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+                    {current.narrative}
+                  </p>
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
+                  <span className="text-xs font-medium text-zinc-300">
+                    Outcome: <span className="font-normal text-zinc-400">{current.outcome}</span>
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => setStageIdx((prev) => (prev + 1) % LEARNER_JOURNEY.length)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-100 transition-colors hover:text-white whitespace-nowrap shrink-0"
+                  >
+                    <span>
+                      {stageIdx < LEARNER_JOURNEY.length - 1
+                        ? `Next: ${LEARNER_JOURNEY[stageIdx + 1].stage}`
+                        : 'Replay from Day 1'}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-center rounded-xl border border-white/[0.08] bg-black p-6 text-center lg:col-span-4">
+                <div className="font-mono text-5xl font-semibold tracking-tight text-zinc-100 tabular-nums sm:text-6xl">
+                  {current.metric}
+                </div>
+                <div className="mt-3 text-xs font-medium text-zinc-400">
+                  {current.metricLabel}
+                </div>
+              </div>
+            </div>
+          </div>
+        </RevealSection>
+      </div>
+    </section>
+  );
+}

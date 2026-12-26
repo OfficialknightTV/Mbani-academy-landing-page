@@ -205,33 +205,50 @@ function AiTutorAnimatedPreview() {
         </span>
       </div>
 
-      <div className="mt-3 min-h-[108px] space-y-2">
-        <div
-          className="rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-2 text-xs text-zinc-300 transition-all duration-500 ease-out"
-          style={{
-            opacity: 1,
-            transform: 'translate3d(0,0,0)',
-          }}
-        >
+      <div className="mt-3 space-y-2">
+        <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-2 text-xs text-zinc-300">
           Why does <span className="font-mono text-zinc-100">LEFT JOIN</span> preserve zero-order regions?
         </div>
 
-        {phase === 1 && (
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-white/[0.03] px-3 py-2 text-xs text-zinc-400">
+        {/* Fixed CSS Grid slot: outgoing phase fades out cleanly (140ms) before incoming fades in (delay 150ms) → 0px layout shift & zero ghosting */}
+        <div className="grid min-h-[72px] items-center">
+          <div
+            aria-hidden={phase !== 0}
+            className={`col-start-1 row-start-1 flex h-full items-center rounded-lg border border-dashed border-white/[0.08] bg-white/[0.015] px-3 py-2 text-[11px] font-mono text-zinc-500 transition-[opacity,transform] ease-[cubic-bezier(0.4,0,0.2,1)] ${
+              phase === 0
+                ? 'translate-y-0 opacity-100 delay-150 duration-300'
+                : 'pointer-events-none translate-y-1 opacity-0 delay-0 duration-150'
+            }`}
+          >
+            Preparing lesson-grounded response…
+          </div>
+
+          <div
+            aria-hidden={phase !== 1}
+            className={`col-start-1 row-start-1 flex h-full items-center gap-1.5 rounded-lg border border-white/[0.1] bg-white/[0.03] px-3 py-2 text-xs text-zinc-400 transition-[opacity,transform] ease-[cubic-bezier(0.4,0,0.2,1)] ${
+              phase === 1
+                ? 'translate-y-0 opacity-100 delay-150 duration-300'
+                : 'pointer-events-none translate-y-1 opacity-0 delay-0 duration-150'
+            }`}
+          >
             <span className="ai-dot h-1.5 w-1.5 rounded-full bg-zinc-300" style={{ animationDelay: '0ms' }} />
             <span className="ai-dot h-1.5 w-1.5 rounded-full bg-zinc-300" style={{ animationDelay: '160ms' }} />
             <span className="ai-dot h-1.5 w-1.5 rounded-full bg-zinc-300" style={{ animationDelay: '320ms' }} />
             <span className="ml-1 font-mono text-[10px]">grounding in lesson…</span>
           </div>
-        )}
 
-        <div
-          className={`rounded-lg border border-white/[0.12] bg-zinc-900/90 px-3 py-2 text-xs leading-relaxed text-zinc-200 transition-all duration-500 ease-out ${
-            phase === 2 ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'
-          }`}
-          aria-hidden={phase !== 2}
-        >
-          Unmatched customer rows stay in the result with <span className="font-mono">NULL</span> order units so revenue totals remain auditable.
+          <div
+            aria-hidden={phase !== 2}
+            className={`col-start-1 row-start-1 flex h-full items-center rounded-lg border border-white/[0.12] bg-zinc-900/90 px-3 py-2 text-xs leading-relaxed text-zinc-200 transition-[opacity,transform] ease-[cubic-bezier(0.4,0,0.2,1)] ${
+              phase === 2
+                ? 'translate-y-0 opacity-100 delay-150 duration-300'
+                : 'pointer-events-none translate-y-1.5 opacity-0 delay-0 duration-150'
+            }`}
+          >
+            <span>
+              Unmatched customer rows stay in the result with <span className="font-mono">NULL</span> order units so revenue totals remain auditable.
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -648,17 +665,18 @@ function CapabilityPreview({ type }: { type: OverhaulCapability['previewType'] }
 
 export function OverhaulBento() {
   return (
-    <section id="overhaul" className="relative overflow-x-clip border-t border-white/[0.06] bg-black py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="overhaul" className="section-fade-divider relative overflow-x-clip py-20 sm:py-28">
+      <div aria-hidden="true" className="section-smoke-wash pointer-events-none absolute inset-x-0 top-0 h-[460px]" />
+      <div className="relative mx-auto max-w-6xl px-6">
         <RevealSection className="max-w-2xl">
           <div className="font-mono text-xs font-medium tracking-wide text-zinc-400">
-            03. What Changed in v3.18.4
+            Chapter 04 · Built for Momentum
           </div>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight silver-text sm:text-4xl">
-            Nine foundational upgrades engineered for daily mastery.
+            Nine decisions that turn good intentions into finished work.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-zinc-400">
-            Watch every module run live—from typing SQL queries and AI briefings to stepped portfolio exports, security ticks, and the global Day/Night theme switch.
+            Every feature exists to remove a reason learners quit—from zero-install SQLite labs and Just-in-Time AI briefings to stepped GitHub exports, security ticks, and the global Day/Night theme switch below.
           </p>
         </RevealSection>
 

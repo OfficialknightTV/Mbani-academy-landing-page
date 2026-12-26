@@ -1,12 +1,11 @@
 import React, { useRef, useState } from 'react';
 import { Columns2, MoveHorizontal, SlidersHorizontal } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
 import { COMPARISON_PAIRS } from '../data/mbaniData';
 import { clampPercent, computePointerPercent, stepPercent } from '../utils/comparison';
 import { RevealSection } from './RevealSection';
+import { ThemedImage } from './ThemedImage';
 
 export function BeforeAfterCompare() {
-  const { liveImg } = useTheme();
   const [activeId, setActiveId] = useState(COMPARISON_PAIRS[0].id);
   const [split, setSplit] = useState(50);
   const [viewMode, setViewMode] = useState<'slider' | 'split'>('slider');
@@ -51,19 +50,19 @@ export function BeforeAfterCompare() {
   };
 
   return (
-    <section id="compare" className="relative border-t border-white/[0.06] bg-black py-24 sm:py-32">
+    <section id="compare" className="section-fade-divider relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <RevealSection>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <div className="font-mono text-xs font-medium tracking-wide text-zinc-400">
-                02. Visual Comparison
+                Chapter 03 · What We Left Behind
               </div>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight silver-text sm:text-4xl">
-                Every pixel rebuilt from legacy baseline to v3.18.4.
+                We kept the old screenshots so you can judge the leap.
               </h2>
               <p className="mt-3 text-base leading-relaxed text-zinc-400">
-                Drag across real archived screenshots of the original desktop academy against live captures taken directly from <span className="font-mono text-sm text-zinc-200">mbani-academy.pages.dev</span>.
+                Most products bury their awkward first draft. Drag the slider between our archived desktop baseline and live captures from <span className="font-mono text-sm text-zinc-200">mbani-academy.pages.dev</span> to watch static notes turn into a working studio.
               </p>
             </div>
 
@@ -148,13 +147,15 @@ export function BeforeAfterCompare() {
                 className="relative aspect-[16/9] w-full select-none overflow-hidden rounded-xl border border-white/[0.08] bg-black touch-none cursor-ew-resize"
               >
                 {/* Modern v3.18.4 underneath (full width, revealed on the right) */}
-                <img
-                  src={liveImg(pair.modernImage)}
-                  alt={pair.modernAlt}
-                  draggable={false}
-                  referrerPolicy="no-referrer"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
-                />
+                <div className="pointer-events-none absolute inset-0 h-full w-full">
+                  <ThemedImage
+                    src={pair.modernImage}
+                    alt={pair.modernAlt}
+                    draggable={false}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
 
                 {/* Legacy baseline clipped from right to split% */}
                 <div
@@ -175,10 +176,10 @@ export function BeforeAfterCompare() {
                 </div>
 
                 {/* Top corner labels */}
-                <div className="legacy-badge pointer-events-none absolute left-3 top-3 rounded-md border border-white/15 bg-black/80 px-2.5 py-1 text-xs font-medium text-zinc-200 backdrop-blur-md">
+                <div className="legacy-badge pointer-events-none absolute left-3 top-3 rounded-md border border-white/15 bg-black/90 px-2.5 py-1 text-xs font-medium text-zinc-200">
                   {pair.legacyLabel}
                 </div>
-                <div className="pointer-events-none absolute right-3 top-3 rounded-md border border-white/25 bg-zinc-100/95 px-2.5 py-1 text-xs font-semibold text-black backdrop-blur-md">
+                <div className="pointer-events-none absolute right-3 top-3 rounded-md border border-white/25 bg-zinc-100 px-2.5 py-1 text-xs font-semibold text-black">
                   {pair.modernLabel}
                 </div>
 
@@ -188,7 +189,7 @@ export function BeforeAfterCompare() {
                   className="pointer-events-none absolute inset-y-0 w-px bg-gradient-to-b from-white/40 via-white to-white/40 shadow-[0_0_16px_rgba(255,255,255,0.75)]"
                   style={{ left: `${split}%` }}
                 >
-                  <div className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/85 text-white shadow-[0_0_24px_rgba(255,255,255,0.28)] backdrop-blur-md">
+                  <div className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/92 text-white shadow-[0_0_24px_rgba(255,255,255,0.28)]">
                     <MoveHorizontal className="h-4 w-4" />
                   </div>
                 </div>
@@ -234,8 +235,8 @@ export function BeforeAfterCompare() {
                     <span className="text-zinc-300">{pair.modernMeta}</span>
                   </div>
                   <div className="aspect-[16/10] w-full overflow-hidden">
-                    <img
-                      src={liveImg(pair.modernImage)}
+                    <ThemedImage
+                      src={pair.modernImage}
                       alt={pair.modernAlt}
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover object-top"

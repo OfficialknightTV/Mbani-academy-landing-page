@@ -69,7 +69,7 @@ export function SpotlightCard({
         transition: state.active
           ? 'transform 120ms cubic-bezier(0.16, 1, 0.3, 1)'
           : 'transform 420ms cubic-bezier(0.16, 1, 0.3, 1)',
-        willChange: 'transform',
+        willChange: state.active ? 'transform' : 'auto',
       }}
       className={`group relative rounded-2xl p-[1px] ${beam ? 'border-beam-ring' : ''} ${className}`}
     >
