@@ -9,27 +9,30 @@ import { LiveGalleryAndCta } from './components/LiveGalleryAndCta';
 import { Navbar } from './components/Navbar';
 import { OverhaulBento } from './components/OverhaulBento';
 import { StoryManifesto } from './components/StoryManifesto';
+import { LearnerProvider } from './context/LearnerContext';
 import { ThemeProvider } from './context/ThemeContext';
 
 export default function App() {
   return (
     <ThemeProvider>
-      <div className="relative min-h-screen overflow-x-clip text-zinc-100">
-        <AmbientBackdrop />
-        <div className="relative z-10">
-          <Navbar />
-          <main className="overflow-x-clip">
-            <HeroSection />
-            <StoryManifesto />
-            <InteractiveSandbox />
-            <BeforeAfterCompare />
-            <OverhaulBento />
-            <CloudSyncSettingsShowcase />
-            <EvolutionTimeline />
-            <LiveGalleryAndCta />
-          </main>
+      <LearnerProvider>
+        <div className="relative min-h-screen overflow-x-clip text-zinc-100">
+          <AmbientBackdrop />
+          <div className="relative z-10">
+            <Navbar />
+            <main className="overflow-x-clip">
+              <HeroSection />
+              <StoryManifesto />
+              <InteractiveSandbox />
+              <BeforeAfterCompare />
+              <OverhaulBento />
+              <CloudSyncSettingsShowcase />
+              <EvolutionTimeline />
+              <LiveGalleryAndCta />
+            </main>
+          </div>
         </div>
-      </div>
+      </LearnerProvider>
     </ThemeProvider>
   );
 }

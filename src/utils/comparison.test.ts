@@ -11,6 +11,7 @@ import {
   computeTiltTransform,
   formatTimerSeconds,
   isReadOnlySqlQuery,
+  extractFirstName,
 } from './comparison';
 
 test('clampPercent enforces safe slider bounds and handles non-finite inputs', () => {
@@ -79,4 +80,11 @@ test('isReadOnlySqlQuery permits read-only statements and blocks writes', () => 
   assert.equal(isReadOnlySqlQuery('DROP TABLE orders;'), false);
   assert.equal(isReadOnlySqlQuery('DELETE FROM orders;'), false);
 });
+
+test('extractFirstName formats capitalized first token cleanly', () => {
+  assert.equal(extractFirstName('  alex mbani  '), 'Alex');
+  assert.equal(extractFirstName('sara'), 'Sara');
+  assert.equal(extractFirstName('   '), '');
+});
+
 

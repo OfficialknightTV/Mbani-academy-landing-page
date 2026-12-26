@@ -23,6 +23,7 @@ import {
   Sparkles,
   Terminal,
 } from 'lucide-react';
+import { useLearner } from '../context/LearnerContext';
 import {
   PRODUCTION_APP_URL,
   formatTimerSeconds,
@@ -290,8 +291,8 @@ export function InteractiveSandbox() {
   // Library state
   const [libId, setLibId] = useState('ai');
 
-  // Certificate state
-  const [certName, setCertName] = useState('Your Name');
+  // Shared personalization + Certificate state
+  const { visitorName, firstName, hasName, setVisitorName } = useLearner();
   const [certTrack, setCertTrack] = useState('MBANI Data Academy Complete');
 
   // Settings state
@@ -500,10 +501,12 @@ export function InteractiveSandbox() {
                         <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0a0a0e] p-4 sm:p-5 lg:col-span-7">
                           <div>
                             <div className="font-mono text-[10px] text-zinc-500 sm:text-[11px]">
-                              MBANI Academy · Data Science · Cloud · Online
+                              {hasName
+                                ? `Welcome to your desk, ${firstName} · Data Science · Cloud · Online`
+                                : 'MBANI Academy · Data Science · Cloud · Online'}
                             </div>
                             <h3 className="mt-1.5 font-display text-xl font-bold text-zinc-100 sm:mt-2 sm:text-2xl">
-                              Data &amp; AI Study Desk
+                              {hasName ? `${firstName}’s Study Desk` : 'Data & AI Study Desk'}
                             </h3>
                             <p className="mt-1.5 text-xs leading-relaxed text-zinc-400 sm:mt-2 sm:text-sm">
                               Structured lessons across Data Science, Data Analytics, Mathematics for Data &amp; AI, and AI Engineering—with in-browser SQL labs, Just-in-Time AI briefings (BYO API key), and QR-verified certificates.
@@ -913,10 +916,11 @@ export function InteractiveSandbox() {
                             <input
                               id="cert-name-input"
                               type="text"
-                              value={certName}
-                              onChange={(e) => setCertName(e.target.value)}
+                              value={visitorName}
+                              onChange={(e) => setVisitorName(e.target.value)}
+                              placeholder="Your Name"
                               maxLength={40}
-                              className="mt-1.5 w-full rounded-lg border border-white/[0.15] bg-[#0a0a0e] px-3 py-2 text-sm text-zinc-100"
+                              className="mt-1.5 w-full rounded-lg border border-white/[0.15] bg-[#0a0a0e] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500"
                             />
                           </div>
 
@@ -959,7 +963,7 @@ export function InteractiveSandbox() {
                               Certificate of Completion
                             </div>
                             <div className="mt-2 font-display text-2xl font-bold tracking-tight silver-text sm:text-3xl">
-                              {certName.trim() || 'Your Name'}
+                              {visitorName.trim() || 'Your Name'}
                             </div>
                             <div className="mt-2 text-sm text-zinc-300">{certTrack}</div>
                             <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-4 font-mono text-[10px] text-zinc-500">

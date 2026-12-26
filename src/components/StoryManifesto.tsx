@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, UserRound, X } from 'lucide-react';
+import { useLearner } from '../context/LearnerContext';
 import { RevealSection } from './RevealSection';
 import { SpotlightCard } from './SpotlightCard';
 
@@ -94,8 +95,16 @@ const LEARNER_JOURNEY: JourneyStage[] = [
 ];
 
 export function StoryManifesto() {
+  const { visitorName, firstName, hasName, setVisitorName, clearVisitorName } = useLearner();
   const [stageIdx, setStageIdx] = useState(0);
   const current = LEARNER_JOURNEY[stageIdx];
+
+  const personalizedTitle =
+    hasName && current.id === 'day-1'
+      ? `Stop setting up, ${firstName}. Start querying.`
+      : hasName && current.id === 'finish'
+      ? `Walk away with proof, ${firstName}.`
+      : current.title;
 
   return (
     <section id="story" className="section-fade-divider relative overflow-x-clip py-12 sm:py-24 lg:py-28">
@@ -158,7 +167,9 @@ export function StoryManifesto() {
                   The Arc of a Learner Inside v3.18.4
                 </div>
                 <div className="mt-1 font-display text-base font-semibold text-zinc-100 sm:text-lg">
-                  What changes between your first click and your final credential.
+                  {hasName
+                    ? `Picture yourself here, ${firstName} — from first click to final credential.`
+                    : 'What changes between your first click and your final credential.'}
                 </div>
               </div>
 
@@ -196,11 +207,45 @@ export function StoryManifesto() {
                     {current.stage} · {current.timeframe}
                   </div>
                   <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-zinc-100 sm:mt-3 sm:text-3xl">
-                    {current.title}
+                    {personalizedTitle}
                   </h3>
                   <p className="mt-2.5 max-w-2xl text-xs leading-relaxed text-zinc-400 sm:mt-4 sm:text-base">
                     {current.narrative}
                   </p>
+
+                  {/* Optional inline personalization input — zero friction, no gate */}
+                  <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5">
+                    <label htmlFor="story-learner-name" className="sr-only">
+                      Your first name (optional) to personalize this walkthrough
+                    </label>
+                    <div className="relative flex w-full max-w-xs items-center">
+                      <UserRound className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
+                      <input
+                        id="story-learner-name"
+                        type="text"
+                        value={visitorName}
+                        onChange={(e) => setVisitorName(e.target.value)}
+                        placeholder="Type your name to personalize…"
+                        maxLength={40}
+                        className="min-h-[38px] w-full rounded-lg border border-white/[0.12] bg-[#0a0a0e] py-1.5 pl-8 pr-8 text-xs text-zinc-100 placeholder:text-zinc-500 transition-colors focus:border-white/30 focus:outline-none"
+                      />
+                      {visitorName && (
+                        <button
+                          type="button"
+                          onClick={clearVisitorName}
+                          aria-label="Clear saved name"
+                          className="absolute right-2 inline-flex h-6 w-6 items-center justify-center rounded-md text-zinc-500 transition-colors hover:text-zinc-200"
+                        >
+                          <X className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                    {hasName && (
+                      <span className="font-mono text-[11px] text-zinc-500">
+                        Desk &amp; certificate updated for {firstName}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4 sm:mt-7 sm:gap-4 sm:pt-5">

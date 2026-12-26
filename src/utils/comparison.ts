@@ -76,3 +76,11 @@ export function isReadOnlySqlQuery(sql: string): boolean {
   );
 }
 
+export function extractFirstName(raw: string): string {
+  const cleaned = raw.trim().replace(/\s+/g, ' ');
+  if (!cleaned) return '';
+  const firstWord = cleaned.split(' ')[0];
+  return firstWord.charAt(0).toUpperCase() + firstWord.slice(1);
+}
+
+

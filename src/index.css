@@ -679,6 +679,10 @@ html.day-theme .cert-sheen::after {
   background: linear-gradient(90deg, transparent, rgba(24, 24, 27, 0.08), transparent) !important;
 }
 
+html.day-theme :focus-visible {
+  outline-color: #18181b;
+}
+
 html.day-theme .hover\:text-white:hover,
 html.day-theme .hover\:text-zinc-100:hover {
   color: #09090b !important;

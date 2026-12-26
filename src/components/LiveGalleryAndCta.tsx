@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Maximize2, X } from 'lucide-react';
+import { useLearner } from '../context/LearnerContext';
 import { useTheme } from '../context/ThemeContext';
 import { PRODUCTION_APP_URL } from '../utils/comparison';
 import { RevealSection } from './RevealSection';
@@ -91,6 +92,7 @@ const LIVE_SCREENS: LiveScreenItem[] = [
 
 export function LiveGalleryAndCta() {
   const { liveImg } = useTheme();
+  const { firstName, hasName } = useLearner();
   const [expanded, setExpanded] = useState<LiveScreenItem | null>(null);
   const resolveSrc = (item: LiveScreenItem) => (item.pinned ? item.src : liveImg(item.src));
 
@@ -182,13 +184,17 @@ export function LiveGalleryAndCta() {
               className="brand-asset mx-auto mb-4 h-12 w-auto opacity-95 drop-shadow-[0_0_24px_rgba(255,255,255,0.12)] sm:mb-5 sm:h-16"
             />
             <div className="font-mono text-[11px] font-medium tracking-wide text-zinc-400 sm:text-xs">
-              Your Turn · MBANI Academy v3.18.4
+              {hasName
+                ? `Ready When You Are, ${firstName} · MBANI Academy v3.18.4`
+                : 'Your Turn · MBANI Academy v3.18.4'}
             </div>
             <h2
               className="mt-3 font-display font-bold tracking-[-0.03em] silver-text sm:mt-4"
               style={{ fontSize: 'clamp(1.65rem, 4.4vw, 3.6rem)', lineHeight: 1.1 }}
             >
-              Your next chapter shouldn&rsquo;t live in another bookmark folder.
+              {hasName
+                ? `${firstName}, your next chapter shouldn’t live in another bookmark folder.`
+                : 'Your next chapter shouldn’t live in another bookmark folder.'}
             </h2>
             <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-zinc-400 sm:mt-5 sm:text-base">
               Open a real study desk with structured tracks, live SQLite labs, cloud-synced progress, and credentials people can verify. Bring your own API key when you want AI tutoring—and watch for the official Windows app with full offline capability.
@@ -200,7 +206,7 @@ export function LiveGalleryAndCta() {
                 rel="noopener noreferrer"
                 className="cta-shimmer inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-zinc-100 px-7 py-2.5 text-sm font-semibold text-black shadow-[0_0_45px_rgba(255,255,255,0.18)] transition-all duration-200 hover:bg-white sm:min-h-[50px] sm:w-auto sm:px-8 sm:py-3 whitespace-nowrap"
               >
-                <span>Begin Your First Lesson</span>
+                <span>{hasName ? `Begin Your First Lesson, ${firstName}` : 'Begin Your First Lesson'}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
@@ -225,8 +231,9 @@ export function LiveGalleryAndCta() {
             <span>Learn. Practise. Build.</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-400">
+          <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-zinc-400 sm:gap-6">
             <a href="#story" className="transition-colors hover:text-zinc-100">Story</a>
+            <a href="#sandbox" className="transition-colors hover:text-zinc-100">Sandbox</a>
             <a href="#compare" className="transition-colors hover:text-zinc-100">Before &amp; After</a>
             <a href="#overhaul" className="transition-colors hover:text-zinc-100">Craft</a>
             <a href="#evolution" className="transition-colors hover:text-zinc-100">Journey</a>
